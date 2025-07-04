@@ -1,0 +1,95 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>logFormatVersion</key>
+	<integer>11</integer>
+	<key>logs</key>
+	<dict>
+		<key>0BA14C6F-4702-43D7-A7D2-917397922D98</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>0BA14C6F-4702-43D7-A7D2-917397922D98.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>S</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>0</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>0</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>Gumirova project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>Gumirova</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Cleaning project Gumirova with scheme Gumirova</string>
+			<key>timeStartedRecording</key>
+			<real>772459175.05472004</real>
+			<key>timeStoppedRecording</key>
+			<real>772459175.78111506</real>
+			<key>title</key>
+			<string>Cleaning project Gumirova with scheme Gumirova</string>
+			<key>uniqueIdentifier</key>
+			<string>0BA14C6F-4702-43D7-A7D2-917397922D98</string>
+		</dict>
+		<key>208A722E-05C0-4784-A585-F47FD642F746</key>
+		<dict>
+			<key>className</key>
+			<string>IDECommandLineBuildLog</string>
+			<key>documentTypeString</key>
+			<string>&lt;nil&gt;</string>
+			<key>domainType</key>
+			<string>Xcode.IDEActivityLogDomainType.BuildLog</string>
+			<key>fileName</key>
+			<string>208A722E-05C0-4784-A585-F47FD642F746.xcactivitylog</string>
+			<key>hasPrimaryLog</key>
+			<true/>
+			<key>primaryObservable</key>
+			<dict>
+				<key>highLevelStatus</key>
+				<string>E</string>
+				<key>totalNumberOfAnalyzerIssues</key>
+				<integer>0</integer>
+				<key>totalNumberOfErrors</key>
+				<integer>1</integer>
+				<key>totalNumberOfTestFailures</key>
+				<integer>0</integer>
+				<key>totalNumberOfWarnings</key>
+				<integer>2</integer>
+			</dict>
+			<key>schemeIdentifier-containerName</key>
+			<string>Gumirova project</string>
+			<key>schemeIdentifier-schemeName</key>
+			<string>Gumirova</string>
+			<key>schemeIdentifier-sharedScheme</key>
+			<integer>1</integer>
+			<key>signature</key>
+			<string>Building project Gumirova with scheme Gumirova</string>
+			<key>timeStartedRecording</key>
+			<real>772459175.82544601</real>
+			<key>timeStoppedRecording</key>
+			<real>772459196.78205395</real>
+			<key>title</key>
+			<string>Building project Gumirova with scheme Gumirova</string>
+			<key>uniqueIdentifier</key>
+			<string>208A722E-05C0-4784-A585-F47FD642F746</string>
+		</dict>
+	</dict>
+</dict>
+</plist>
