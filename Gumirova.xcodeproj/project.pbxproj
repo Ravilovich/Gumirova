@@ -72,12 +72,20 @@
 /* End PBXFrameworksBuildPhase section */
 
 /* Begin PBXGroup section */
+		653EA5502E1E4DC400E9B6E3 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
 		65A90F202E0ABC3C00DC8750 = {
 			isa = PBXGroup;
 			children = (
 				65A90F2B2E0ABC3C00DC8750 /* Gumirova */,
 				65A90F392E0ABC3F00DC8750 /* GumirovaTests */,
 				65A90F432E0ABC3F00DC8750 /* GumirovaUITests */,
+				653EA5502E1E4DC400E9B6E3 /* Frameworks */,
 				65A90F2A2E0ABC3C00DC8750 /* Products */,
 			);
 			sourceTree = "<group>";
@@ -195,6 +203,8 @@
 			);
 			mainGroup = 65A90F202E0ABC3C00DC8750;
 			minimizedProjectReferenceProxies = 1;
+			packageReferences = (
+			);
 			preferredProjectObjectVersion = 77;
 			productRefGroup = 65A90F2A2E0ABC3C00DC8750 /* Products */;
 			projectDirPath = "";

@@ -1,0 +1,418 @@
+{
+  "" : {
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Gumirova-master.dia",
+    "emit-module-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Gumirova-master-emit-module.d",
+    "emit-module-diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Gumirova-master-emit-module.dia",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Gumirova-master.swiftdeps"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/App/ContentView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ContentView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ContentView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ContentView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ContentView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ContentView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ContentView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ContentView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ContentView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/App/GumirovaApp.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GumirovaApp.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GumirovaApp.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GumirovaApp.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GumirovaApp.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GumirovaApp.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GumirovaApp.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GumirovaApp.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GumirovaApp~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Core/Security/SecurityLogger.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityLogger.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityLogger.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityLogger.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityLogger.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityLogger.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityLogger.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityLogger.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityLogger~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Core/Security/SecurityValidationService.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityValidationService.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityValidationService.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityValidationService.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityValidationService.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityValidationService.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityValidationService.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityValidationService.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecurityValidationService~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Core/Services/ErrorHandlingService.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ErrorHandlingService.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ErrorHandlingService.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ErrorHandlingService.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ErrorHandlingService.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ErrorHandlingService.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ErrorHandlingService.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ErrorHandlingService.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ErrorHandlingService~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Core/Services/LoadingStateService.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoadingStateService.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoadingStateService.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoadingStateService.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoadingStateService.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoadingStateService.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoadingStateService.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoadingStateService.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoadingStateService~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Core/Services/NotificationService.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/NotificationService.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/NotificationService.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/NotificationService.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/NotificationService.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/NotificationService.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/NotificationService.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/NotificationService.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/NotificationService~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Data/DataSources/Local/DataService.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataService.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataService.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataService.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataService.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataService.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataService.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataService.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataService~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Analytics/Views/AnalyticsStatusView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsStatusView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsStatusView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsStatusView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsStatusView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsStatusView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsStatusView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsStatusView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsStatusView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Analytics/Views/AnalyticsView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Appointments/ViewModels/AppointmentsViewModel.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsViewModel.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsViewModel.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsViewModel.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsViewModel.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsViewModel.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsViewModel.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsViewModel.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsViewModel~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Appointments/Views/AddAppointmentView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddAppointmentView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddAppointmentView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddAppointmentView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddAppointmentView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddAppointmentView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddAppointmentView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddAppointmentView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddAppointmentView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Appointments/Views/AppointmentsView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AppointmentsView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Appointments/Views/ConductProcedureView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ConductProcedureView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ConductProcedureView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ConductProcedureView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ConductProcedureView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ConductProcedureView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ConductProcedureView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ConductProcedureView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ConductProcedureView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Authentication/Views/ForgotPasswordView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ForgotPasswordView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ForgotPasswordView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ForgotPasswordView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ForgotPasswordView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ForgotPasswordView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ForgotPasswordView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ForgotPasswordView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ForgotPasswordView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Authentication/Views/LoginView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoginView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoginView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoginView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoginView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoginView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoginView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoginView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/LoginView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Authentication/Views/ProfileView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProfileView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProfileView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProfileView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProfileView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProfileView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProfileView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProfileView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProfileView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Authentication/Views/RegistrationView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/RegistrationView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/RegistrationView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/RegistrationView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/RegistrationView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/RegistrationView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/RegistrationView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/RegistrationView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/RegistrationView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Clients/ViewModels/ClientsViewModel.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsViewModel.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsViewModel.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsViewModel.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsViewModel.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsViewModel.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsViewModel.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsViewModel.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsViewModel~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Clients/Views/AddClientView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddClientView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddClientView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddClientView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddClientView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddClientView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddClientView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddClientView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AddClientView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Clients/Views/ClientsView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ClientsView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Inventory/ViewModels/StockViewModel.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockViewModel.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockViewModel.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockViewModel.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockViewModel.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockViewModel.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockViewModel.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockViewModel.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockViewModel~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Inventory/Views/ProductDetailView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProductDetailView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProductDetailView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProductDetailView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProductDetailView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProductDetailView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProductDetailView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProductDetailView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProductDetailView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Inventory/Views/StockView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/StockView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Procedures/Views/ProcedureInventoryView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProcedureInventoryView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProcedureInventoryView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProcedureInventoryView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProcedureInventoryView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProcedureInventoryView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProcedureInventoryView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProcedureInventoryView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ProcedureInventoryView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Settings/Services/BackupService.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/BackupService.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/BackupService.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/BackupService.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/BackupService.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/BackupService.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/BackupService.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/BackupService.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/BackupService~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Settings/ViewModels/AdminViewModel.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AdminViewModel.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AdminViewModel.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AdminViewModel.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AdminViewModel.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AdminViewModel.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AdminViewModel.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AdminViewModel.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AdminViewModel~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Features/Settings/Views/SettingsView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SettingsView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SettingsView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SettingsView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SettingsView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SettingsView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SettingsView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SettingsView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SettingsView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Navigation/TabNavigation/MainTabView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/MainTabView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/MainTabView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/MainTabView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/MainTabView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/MainTabView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/MainTabView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/MainTabView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/MainTabView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Components/Buttons/PrimaryButton.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/PrimaryButton.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/PrimaryButton.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/PrimaryButton.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/PrimaryButton.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/PrimaryButton.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/PrimaryButton.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/PrimaryButton.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/PrimaryButton~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Components/Buttons/SecondaryButton.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecondaryButton.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecondaryButton.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecondaryButton.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecondaryButton.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecondaryButton.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecondaryButton.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecondaryButton.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SecondaryButton~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Components/Forms/AnalyticsWarningsView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsWarningsView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsWarningsView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsWarningsView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsWarningsView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsWarningsView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsWarningsView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsWarningsView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/AnalyticsWarningsView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Components/Forms/SearchBar.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SearchBar.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SearchBar.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SearchBar.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SearchBar.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SearchBar.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SearchBar.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SearchBar.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/SearchBar~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Components/Forms/TextFields.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/TextFields.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/TextFields.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/TextFields.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/TextFields.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/TextFields.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/TextFields.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/TextFields.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/TextFields~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Components/Lists/EmptyStateView.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/EmptyStateView.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/EmptyStateView.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/EmptyStateView.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/EmptyStateView.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/EmptyStateView.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/EmptyStateView.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/EmptyStateView.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/EmptyStateView~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Models/DataModels.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataModels.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataModels.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataModels.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataModels.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataModels.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataModels.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataModels.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/DataModels~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Styles/Theme.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Theme.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Theme.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Theme.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Theme.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Theme.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Theme.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Theme.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Theme~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Utilities/Constants.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Constants.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Constants.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Constants.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Constants.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Constants.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Constants.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Constants.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Constants~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Utilities/Utilities.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Utilities.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Utilities.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Utilities.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Utilities.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Utilities.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Utilities.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Utilities.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/Utilities~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/Gumirova/Shared/Utilities/ValidationService.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ValidationService.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ValidationService.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ValidationService.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ValidationService.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ValidationService.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ValidationService.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ValidationService.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/ValidationService~partial.swiftmodule"
+  },
+  "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/DerivedSources/GeneratedAssetSymbols.swift" : {
+    "const-values" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftconstvalues",
+    "dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GeneratedAssetSymbols.d",
+    "diagnostics" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GeneratedAssetSymbols.dia",
+    "index-unit-output-path" : "/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "llvm-bc" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GeneratedAssetSymbols.bc",
+    "object" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GeneratedAssetSymbols.o",
+    "swift-dependencies" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GeneratedAssetSymbols.swiftdeps",
+    "swiftmodule" : "/Users/renatgumirov/Mac/Приложение/Gumirova/build/Gumirova.build/Debug-iphoneos/Gumirova.build/Objects-normal/arm64/GeneratedAssetSymbols~partial.swiftmodule"
+  }
+}
