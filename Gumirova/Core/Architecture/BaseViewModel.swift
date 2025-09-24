@@ -1,7 +1,7 @@
 import SwiftUI
 import Combine
 
-// MARK: - Loading State
+//  Loading State
 enum LoadingState: Equatable {
     case idle
     case loading
@@ -10,6 +10,13 @@ enum LoadingState: Equatable {
     
     var isLoading: Bool {
         self == .loading
+    }
+
+    var isError: Bool {
+        if case .error = self {
+            return true
+        }
+        return false
     }
     
     var errorMessage: String? {
@@ -20,7 +27,7 @@ enum LoadingState: Equatable {
     }
 }
 
-// MARK: - App Error
+//  App Error
 enum AppError: LocalizedError, Equatable {
     case networkError(String)
     case validationError(String)
@@ -44,7 +51,7 @@ enum AppError: LocalizedError, Equatable {
     }
 }
 
-// MARK: - Base ViewModel
+//  Base ViewModel
 @MainActor
 class BaseViewModel: ObservableObject {
     @Published var loadingState: LoadingState = .idle
@@ -61,7 +68,7 @@ class BaseViewModel: ObservableObject {
         setupErrorHandling()
     }
     
-    // MARK: - Error Handling
+    //  Error Handling
     private func setupErrorHandling() {
         // Подписываемся на глобальные ошибки
         NotificationCenter.default.publisher(for: .dataServiceError)
@@ -79,7 +86,7 @@ class BaseViewModel: ObservableObject {
         errorService.handleError(error)
     }
     
-    // MARK: - Loading State Management
+    //  Loading State Management
     func withLoading<T>(_ message: String, operation: @escaping () async throws -> T) async -> T? {
         loadingState = .loading
         
@@ -110,7 +117,7 @@ class BaseViewModel: ObservableObject {
         }
     }
     
-    // MARK: - Debouncing
+    //  Debouncing
     func debounce(id: String, delay: TimeInterval = 0.5, action: @escaping () -> Void) {
         if debouncers[id] == nil {
             debouncers[id] = Debouncer(delay: delay)
@@ -118,13 +125,13 @@ class BaseViewModel: ObservableObject {
         debouncers[id]?.debounce(action)
     }
     
-    // MARK: - Performance
+    //  Performance
     open func performRefresh() async throws {
         // Override in subclasses
         throw AppError.unknownError("Refresh not implemented")
     }
     
-    // MARK: - Cleanup
+    //  Cleanup
     func cleanup() {
         cancellables.removeAll()
         debouncers.removeAll()
@@ -137,7 +144,7 @@ class BaseViewModel: ObservableObject {
     }
 }
 
-// MARK: - ViewModel Protocols
+//  ViewModel Protocols
 protocol Refreshable {
     func refresh() async
 }
@@ -152,7 +159,7 @@ protocol Paginatable {
     func loadNextPage() async
 }
 
-// MARK: - Performance Extensions
+//  Performance Extensions
 extension BaseViewModel {
     func measurePerformance<T>(_ label: String, operation: () throws -> T) rethrows -> T {
         let (result, time) = try PerformanceHelper.measureTime(operation)
@@ -179,4 +186,3 @@ extension BaseViewModel {
         }
     }
 }
-

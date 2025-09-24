@@ -1,6 +1,30 @@
 import SwiftUI
 import Combine
 
+protocol ClientsDataStore {
+    func loadClients() -> [Client]
+    func saveClients(_ clients: [Client])
+}
+
+protocol ClientValidatingService {
+    func validateClient(
+        firstName: String,
+        lastName: String,
+        phone: String,
+        email: String,
+        instagram: String
+    ) -> [String: ValidationResult]
+    func validateAll(_ results: [ValidationResult]) -> ValidationResult
+    func validateName(_ name: String, fieldName: String) -> ValidationResult
+    func validatePhone(_ phone: String) -> ValidationResult
+    func validateEmail(_ email: String) -> ValidationResult
+    func validateInstagram(_ instagram: String) -> ValidationResult
+}
+
+protocol ClientErrorHandlingService {
+    func handleError(_ error: AppError)
+}
+
 @MainActor
 class ClientsViewModel: BaseViewModel {
     @Published var clients: [Client] = []
@@ -18,14 +42,24 @@ class ClientsViewModel: BaseViewModel {
     private var cachedFilteredClients: [Client] = []
     private var lastSearchText: String = ""
     
-    private let dataService = DataService.shared
-    private let validationService = ValidationService.shared
-    private let errorService = ErrorHandlingService.shared
+    private let dataService: ClientsDataStore
+    private let validationService: ClientValidatingService
+    private let errorService: ClientErrorHandlingService
 
-    override init() {
+    init(
+        dataService: ClientsDataStore = DataService.shared,
+        validationService: ClientValidatingService = ValidationService.shared,
+        errorService: ClientErrorHandlingService = ErrorHandlingService.shared,
+        loadOnInit: Bool = true
+    ) {
+        self.dataService = dataService
+        self.validationService = validationService
+        self.errorService = errorService
         super.init()
         setupSubscriptions()
-        loadAllData()
+        if loadOnInit {
+            Task { await loadAllData() }
+        }
     }
     
     // MARK: - Setup
@@ -58,33 +92,29 @@ class ClientsViewModel: BaseViewModel {
     }
     
     // MARK: - Data Loading
-    func loadAllData() {
-        Task {
-            await withLoading("Загрузка клиентов") {
-                let loadedClients = self.dataService.loadClients()
-                await MainActor.run {
-                    self.clients = loadedClients
-                    self.updateCachedFilteredClients()
-                }
-                print("👥 Загружено \(loadedClients.count) клиентов")
+    func loadAllData() async {
+        await withLoading("Загрузка клиентов") {
+            let loadedClients = self.dataService.loadClients()
+            await MainActor.run {
+                self.clients = loadedClients
+                self.updateCachedFilteredClients()
             }
+            print("👥 Загружено \(loadedClients.count) клиентов")
         }
     }
     
     func loadClientsIfNeeded() {
         if clients.isEmpty {
-            loadAllData()
+            Task { await loadAllData() }
         }
     }
     
     func retryLoading() {
-        loadAllData()
+        Task { await loadAllData() }
     }
     
-    func refresh() {
-        Task {
-            await refreshData()
-        }
+    func refresh() async {
+        await refreshData()
     }
     
     private func refreshData() async {
@@ -140,81 +170,75 @@ class ClientsViewModel: BaseViewModel {
     }
     
     // MARK: - Client Management
-    func addClient(_ client: Client) {
-        Task {
-            await withLoading("Добавление клиента") {
-                // Validate client
-                let validationResults = self.validationService.validateClient(
-                    firstName: client.firstName,
-                    lastName: client.lastName,
-                    phone: client.phone,
-                    email: client.email ?? "",
-                    instagram: client.instagram ?? ""
-                )
-                
-                let allValid = validationResults.values.allSatisfy { $0.isValid }
-                if !allValid {
-                    let errors = validationResults.values.compactMap { result in
-                        result.isValid ? nil : result.errors.first
-                    }
-                    throw AppError.validationError(errors.joined(separator: ", "))
+    func addClient(_ client: Client) async {
+        await withLoading("Добавление клиента") {
+            // Validate client
+            let validationResults = self.validationService.validateClient(
+                firstName: client.firstName,
+                lastName: client.lastName,
+                phone: client.phone,
+                email: client.email ?? "",
+                instagram: client.instagram ?? ""
+            )
+            
+            let allValid = validationResults.values.allSatisfy { $0.isValid }
+            if !allValid {
+                let errors = validationResults.values.compactMap { result in
+                    result.isValid ? nil : result.errors.first
                 }
-                
-                await MainActor.run {
-                    self.clients.append(client)
-                    self.saveClients()
-                    self.updateCachedFilteredClients()
-                }
-                
-                print("➕ Добавлен клиент: \(client.fullName)")
+                throw AppError.validationError(errors.joined(separator: ", "))
             }
+            
+            await MainActor.run {
+                self.clients.append(client)
+                self.saveClients()
+                self.updateCachedFilteredClients()
+            }
+            
+            print("➕ Добавлен клиент: \(client.fullName)")
         }
     }
     
-    func updateClient(_ client: Client) {
-        Task {
-            await withLoading("Обновление клиента") {
-                // Validate client
-                let validationResults = self.validationService.validateClient(
-                    firstName: client.firstName,
-                    lastName: client.lastName,
-                    phone: client.phone,
-                    email: client.email ?? "",
-                    instagram: client.instagram ?? ""
-                )
-                
-                let allValid = validationResults.values.allSatisfy { $0.isValid }
-                if !allValid {
-                    let errors = validationResults.values.compactMap { result in
-                        result.isValid ? nil : result.errors.first
-                    }
-                    throw AppError.validationError(errors.joined(separator: ", "))
+    func updateClient(_ client: Client) async {
+        await withLoading("Обновление клиента") {
+            // Validate client
+            let validationResults = self.validationService.validateClient(
+                firstName: client.firstName,
+                lastName: client.lastName,
+                phone: client.phone,
+                email: client.email ?? "",
+                instagram: client.instagram ?? ""
+            )
+            
+            let allValid = validationResults.values.allSatisfy { $0.isValid }
+            if !allValid {
+                let errors = validationResults.values.compactMap { result in
+                    result.isValid ? nil : result.errors.first
                 }
-                
-                await MainActor.run {
-                    if let index = self.clients.firstIndex(where: { $0.id == client.id }) {
-                        self.clients[index] = client
-                        self.saveClients()
-                        self.updateCachedFilteredClients()
-                    }
-                }
-                
-                print("✏️ Обновлен клиент: \(client.fullName)")
+                throw AppError.validationError(errors.joined(separator: ", "))
             }
-        }
-    }
-    
-    func deleteClient(_ client: Client) {
-        Task {
-            await withLoading("Удаление клиента") {
-                await MainActor.run {
-                    self.clients.removeAll { $0.id == client.id }
+            
+            await MainActor.run {
+                if let index = self.clients.firstIndex(where: { $0.id == client.id }) {
+                    self.clients[index] = client
                     self.saveClients()
                     self.updateCachedFilteredClients()
                 }
-                
-                print("🗑️ Удален клиент: \(client.fullName)")
             }
+            
+            print("✏️ Обновлен клиент: \(client.fullName)")
+        }
+    }
+    
+    func deleteClient(_ client: Client) async {
+        await withLoading("Удаление клиента") {
+            await MainActor.run {
+                self.clients.removeAll { $0.id == client.id }
+                self.saveClients()
+                self.updateCachedFilteredClients()
+            }
+            
+            print("🗑️ Удален клиент: \(client.fullName)")
         }
     }
     
@@ -352,39 +376,35 @@ class ClientsViewModel: BaseViewModel {
     }
     
     // MARK: - Data Cleanup
-    func clearAllData() {
-        Task {
-            await withLoading("Очистка данных") {
-                await MainActor.run {
-                    self.clients.removeAll()
-                    self.saveClients()
-                    self.updateCachedFilteredClients()
-                }
-                print("🗑️ Все данные клиентов очищены")
+    func clearAllData() async {
+        await withLoading("Очистка данных") {
+            await MainActor.run {
+                self.clients.removeAll()
+                self.saveClients()
+                self.updateCachedFilteredClients()
             }
+            print("🗑️ Все данные клиентов очищены")
         }
     }
     
-    func removeOldClients(olderThan date: Date) {
-        Task {
-            await withLoading("Удаление старых клиентов") {
-                let initialCount = self.clients.count
+    func removeOldClients(olderThan date: Date) async {
+        await withLoading("Удаление старых клиентов") {
+            let initialCount = self.clients.count
+            
+            await MainActor.run {
+                self.clients.removeAll { client in
+                    let createdAt = client.createdAt
+                    guard let lastVisit = client.lastVisit else {
+                        return createdAt < date
+                    }
+                    return lastVisit < date
+                }
                 
-                await MainActor.run {
-                    self.clients.removeAll { client in
-                        let createdAt = client.createdAt
-                        guard let lastVisit = client.lastVisit else {
-                            return createdAt < date
-                        }
-                        return lastVisit < date
-                    }
-                    
-                    let removedCount = initialCount - self.clients.count
-                    if removedCount > 0 {
-                        self.saveClients()
-                        self.updateCachedFilteredClients()
-                        print("🗑️ Удалено \(removedCount) старых клиентов")
-                    }
+                let removedCount = initialCount - self.clients.count
+                if removedCount > 0 {
+                    self.saveClients()
+                    self.updateCachedFilteredClients()
+                    print("🗑️ Удалено \(removedCount) старых клиентов")
                 }
             }
         }
@@ -397,6 +417,13 @@ class ClientsViewModel: BaseViewModel {
         updateCachedFilteredClients()
     }
 }
+
+// MARK: - Default Service Conformances
+extension DataService: ClientsDataStore {}
+
+extension ValidationService: ClientValidatingService {}
+
+extension ErrorHandlingService: ClientErrorHandlingService {}
 
 // MARK: - Supporting Types
 

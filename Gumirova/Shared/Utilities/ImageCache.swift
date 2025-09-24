@@ -164,17 +164,20 @@ class ImageCache {
 extension ImageCache {
     func getImageAsync(forKey key: String) async -> UIImage? {
         return await withCheckedContinuation { continuation in
-            DispatchQueue.global(qos: .userInitiated).async {
-                let image = self.getImage(forKey: key)
+            DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                guard let image = self?.getImage(forKey: key) else {
+                    continuation.resume(returning: nil)
+                    return
+                }
                 continuation.resume(returning: image)
             }
         }
     }
     
     func setImageAsync(_ image: UIImage, forKey key: String) async {
-        await withCheckedContinuation { continuation in
-            DispatchQueue.global(qos: .userInitiated).async {
-                self.setImage(image, forKey: key)
+        await withCheckedContinuation { (continuation: CheckedContinuation<Void, Never>) in
+            DispatchQueue.global(qos: .userInitiated).async { [weak self] in
+                self?.setImage(image, forKey: key)
                 continuation.resume()
             }
         }

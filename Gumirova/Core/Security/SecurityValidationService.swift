@@ -2,20 +2,20 @@
 //  SecurityValidationService.swift
 //  Gumirova
 //
-//  Created by Ренат Гумиров on 01.07.2025.
+//  
 //
 
 import Foundation
 import SwiftUI
 
-// MARK: - Security Validation Service
+//  Security Validation Service
 @MainActor
 class SecurityValidationService: ObservableObject {
     static let shared = SecurityValidationService()
     
     private init() {}
     
-    // MARK: - Security Constants
+    //  Security Constants
     
     private static let maxInputLength = 1000
     private static let maxNameLength = 100
@@ -24,7 +24,7 @@ class SecurityValidationService: ObservableObject {
     private static let maxDescriptionLength = 2000
     private static let maxFileNameLength = 255
     
-    // Опасные символы и паттерны
+    // Опасные символы и паттерны (без общих слов, чтобы избежать ложных срабатываний)
     private static let dangerousPatterns = [
         "<script", "</script>", "javascript:", "vbscript:", "onload=", "onerror=",
         "onclick=", "onmouseover=", "onfocus=", "onblur=", "onchange=", "onsubmit=",
@@ -32,13 +32,10 @@ class SecurityValidationService: ObservableObject {
         "prompt(", "document.cookie", "localStorage", "sessionStorage", "innerHTML",
         "outerHTML", "insertAdjacentHTML", "document.write", "document.writeln",
         "exec(", "system(", "shell_exec(", "passthru(", "file_get_contents(",
-        "fopen(", "fread(", "fwrite(", "unlink(", "rmdir(", "mkdir(", "chmod(",
-        "SELECT ", "INSERT ", "UPDATE ", "DELETE ", "DROP ", "CREATE ", "ALTER ",
-        "UNION ", "OR ", "AND ", "' OR '", "' AND '", "1=1", "1' OR '1'='1",
-        "--", "/*", "*/", "xp_", "sp_", "EXEC ", "EXECUTE ", "CAST(", "CONVERT("
+        "fopen(", "fread(", "fwrite(", "unlink(", "rmdir(", "mkdir(", "chmod("
     ]
     
-    // MARK: - Основные методы валидации
+    //  Основные методы валидации
     
     /// Безопасная валидация пользовательского ввода
     static func validateSecureInput(_ input: String, fieldName: String, maxLength: Int? = nil) -> ValidationResult {
@@ -105,12 +102,15 @@ class SecurityValidationService: ObservableObject {
     /// Безопасная валидация email
     static func validateSecureEmail(_ email: String) -> ValidationResult {
         let sanitized = sanitizeString(email).lowercased()
-        
+
+        // Email может быть необязательным — пустое значение валидно
+        if sanitized.isEmpty {
+            return ValidationResult(isValid: true, errors: [])
+        }
+
         var errors: [String] = []
         
-        if sanitized.isEmpty {
-            errors.append("Email не может быть пустым")
-        } else if sanitized.count > maxEmailLength {
+        if sanitized.count > maxEmailLength {
             errors.append("Email слишком длинный")
         }
         
@@ -218,7 +218,7 @@ class SecurityValidationService: ObservableObject {
         return ValidationResult(isValid: errors.isEmpty, errors: errors)
     }
     
-    // MARK: - Вспомогательные методы
+    //  Вспомогательные методы
     
     /// Очистка строки от потенциально опасных символов
     nonisolated static func sanitizeString(_ input: String) -> String {
@@ -237,8 +237,7 @@ class SecurityValidationService: ObservableObject {
     private static func containsSQLInjection(_ input: String) -> Bool {
         let sqlPatterns = [
             "' OR '1'='1", "' OR 1=1", "'; DROP TABLE", "'; DELETE FROM",
-            "UNION SELECT", "INSERT INTO", "UPDATE SET", "OR 1=1",
-            "AND 1=1", "' UNION", "' OR 1", "' AND 1", "--", "/*", "*/"
+            "UNION SELECT", "INSERT INTO", "UPDATE SET", "OR 1=1"
         ]
         
         let lowercased = input.lowercased()
@@ -288,7 +287,7 @@ class SecurityValidationService: ObservableObject {
         return ValidationResult(isValid: errors.isEmpty, errors: errors)
     }
     
-    // MARK: - Комплексные валидации
+    //  Комплексные валидации
     
     /// Безопасная валидация данных клиента
     static func validateSecureClient(firstName: String, lastName: String, phone: String, email: String, instagram: String) -> [ValidationResult] {
@@ -315,7 +314,7 @@ class SecurityValidationService: ObservableObject {
     }
 }
 
-// MARK: - ValidationResult Extension для безопасности
+//  ValidationResult Extension для безопасности
 
 extension ValidationResult {
     /// Безопасно объединяет результаты валидации

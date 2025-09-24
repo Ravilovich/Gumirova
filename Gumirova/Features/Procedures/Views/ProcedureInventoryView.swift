@@ -20,6 +20,14 @@ enum InventoryFilter: String, CaseIterable {
         case .lowStock: return .orange
         }
     }
+    
+    var shortTitle: String {
+        switch self {
+        case .all: return "Всього"
+        case .inStock: return "В наявності"
+        case .lowStock: return "Закінчуються"
+        }
+    }
 }
 
 struct ProcedureInventoryView: View {
@@ -59,14 +67,10 @@ struct ProcedureInventoryView: View {
     var body: some View {
         NavigationView {
             ZStack {
-            VStack(spacing: 0) {
-                    // Statistics Section
-                    statsSection
-                        .padding(.horizontal, 20)
-                        .padding(.top, 20)
+                VStack(spacing: 0) {
+                    headerSection
                     
-                    // Items List
-                if filteredStockItems.isEmpty {
+                    if filteredStockItems.isEmpty {
                         EmptyStateView(
                             systemImage: "pills",
                             title: "Немає препаратів",
@@ -75,46 +79,58 @@ struct ProcedureInventoryView: View {
                         ) {
                             showingAddStockItem = true
                         }
-                } else {
-                        List {
-                            ForEach(filteredStockItems, id: \.id) { stockItem in
-                                InventoryItemRow(stockItem: stockItem) {
-                                    selectedStockItem = stockItem
-                                    showingDetailView = true
+                        .padding(.horizontal, 24)
+                        .padding(.top, 32)
+                    } else {
+                        ScrollView {
+                            LazyVStack(spacing: 0, pinnedViews: []) {
+                                ForEach(filteredStockItems, id: \.id) { stockItem in
+                                    InventoryItemRow(stockItem: stockItem) {
+                                        selectedStockItem = stockItem
+                                        showingDetailView = true
+                                    }
+                                    .padding(.horizontal, 20)
+                                    .padding(.vertical, 10)
+                                    
+                                    if stockItem.id != lastFilteredStockItemId {
+                                        Divider()
+                                            .padding(.leading, 52)
+                                            .padding(.trailing, 20)
+                                    }
                                 }
                             }
+                            .padding(.top, 4)
+                            .padding(.bottom, 100)
                         }
-                        .listStyle(PlainListStyle())
                     }
-                    
-                    Spacer()
                 }
+                .frame(maxWidth: .infinity, maxHeight: .infinity)
+                .background(Color(UIColor.systemGroupedBackground))
                 
                 // Плавающая кнопка добавления
                 VStack {
                     Spacer()
                     HStack {
                         Spacer()
-                        
                         Button(action: {
                             showingAddStockItem = true
                         }) {
                             Circle()
-                                .fill(Color.blue)
+                                .fill(AppTheme.Colors.primary)
                                 .frame(width: 56, height: 56)
-                                .shadow(color: .black.opacity(0.25), radius: 8, x: 0, y: 4)
+                                .shadow(color: AppTheme.Colors.primary.opacity(0.35), radius: 12, x: 0, y: 6)
                                 .overlay(
                                     Image(systemName: "plus")
                                         .font(.system(size: 24, weight: .semibold))
                                         .foregroundColor(.white)
                                 )
                         }
-                        .padding(.trailing, 20)
-                        .padding(.bottom, 20)
+                        .padding(.trailing, 28)
+                        .padding(.bottom, 28)
                     }
                 }
             }
-            .navigationBarTitleDisplayMode(.inline)
+            .toolbar(.hidden, for: .navigationBar)
             .searchable(text: $searchText, prompt: "Пошук препаратів")
         }
         .sheet(isPresented: $showingAddStockItem) {
@@ -132,158 +148,111 @@ struct ProcedureInventoryView: View {
             loadInventoryData()
             }
         .alert("Налаштування цін", isPresented: $adminViewModel.showPriceSettingReminder) {
-            Button("Перейти до налаштувань") {
-                // Устанавливаем флаги для навигации последовательно с задержками
+            Button("Перейти в профіль") {
+                // Последовательно активируем флаги навигации до розділу Услуги
                 print("DEBUG: Устанавливаем флаги навигации")
-                adminViewModel.shouldNavigateToSettings = true
-                
+                adminViewModel.shouldNavigateToProfile = true
+
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.1) {
-                    adminViewModel.shouldSwitchToSettingsTab = true
+                    adminViewModel.shouldSwitchToProfileTab = true
                 }
-                
+
                 DispatchQueue.main.asyncAfter(deadline: .now() + 0.2) {
                     adminViewModel.shouldShowProcedureSettings = true
                 }
             }
             Button("Пізніше", role: .cancel) { }
         } message: {
-            Text("Препарат створено! Перейдіть в Налаштування → Процедури, щоб встановити продажні ціни для кожної зони.")
+            Text("Препарат створено! Перейдіть у Профіль → Услуги, щоб встановити продажні ціни для кожної зони.")
         }
         }
     
-    // MARK: - Helper Methods
-    private var statsSection: some View {
-        HStack(spacing: 20) {
-            FilterableStatCard(
-                filter: .all,
-                title: "Всього препаратів",
-                value: "\(adminViewModel.stockItems.filter { $0.isActive }.count)",
-                icon: "pills.fill",
-                color: .blue,
-                isSelected: selectedFilter == .all
-            ) {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                    selectedFilter = .all
-                }
+    // MARK: - Header & Metrics
+    private var headerSection: some View {
+        VStack(alignment: .leading, spacing: 10) {
+            VStack(alignment: .leading, spacing: 4) {
+                Text("Склад препаратів")
+                    .font(AppTheme.Typography.title2)
+                    .foregroundColor(AppTheme.Colors.primaryText)
+                Text("Активних позицій: \(totalActiveItems)")
+                    .font(AppTheme.Typography.subheadline)
+                    .foregroundColor(AppTheme.Colors.secondaryText)
             }
-            
-            FilterableStatCard(
-                filter: .inStock,
-                title: "В наявності",
-                value: "\(adminViewModel.stockItems.filter { $0.isActive && $0.currentStock > 0 }.count)",
-                icon: "checkmark.circle.fill",
-                color: .green,
-                isSelected: selectedFilter == .inStock
-            ) {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                    selectedFilter = .inStock
+
+            filterSegment
+        }
+        .padding(.horizontal, 16)
+        .padding(.vertical, 12)
+        .background(
+            RoundedRectangle(cornerRadius: AppTheme.CornerRadius.xl, style: .continuous)
+                .fill(Color(UIColor.systemBackground))
+                .shadow(color: AppTheme.Shadow.light, radius: 18, x: 0, y: 8)
+        )
+        .padding(.horizontal, 16)
+        .padding(.top, 12)
+    }
+
+    private var totalActiveItems: Int {
+        adminViewModel.stockItems.filter { $0.isActive }.count
+    }
+
+    private func count(for filter: InventoryFilter) -> Int {
+        switch filter {
+        case .all:
+            return totalActiveItems
+        case .inStock:
+            return adminViewModel.stockItems.filter { $0.isActive && $0.currentStock > 0 }.count
+        case .lowStock:
+            return adminViewModel.stockItems.filter {
+                $0.isActive && $0.currentStock > 0 && $0.currentStock <= $0.minStock
+            }.count
+        }
+    }
+    
+    private var lastFilteredStockItemId: UUID? {
+        filteredStockItems.last?.id
+    }
+
+    private var filterSegment: some View {
+        HStack(spacing: 0) {
+            ForEach(InventoryFilter.allCases, id: \.self) { filter in
+                let isSelected = selectedFilter == filter
+                Button {
+                    withAnimation(.spring(response: 0.3, dampingFraction: 0.75)) {
+                        selectedFilter = filter
+                    }
+                } label: {
+                    HStack(spacing: 6) {
+                        Text(filter.shortTitle)
+                            .font(.system(size: 14, weight: .medium))
+                            .lineLimit(1)
+                        Text("\(count(for: filter))")
+                            .font(.system(size: 13, weight: .semibold))
+                            .foregroundColor(isSelected ? AppTheme.Colors.primaryText : AppTheme.Colors.secondaryText)
+                    }
+                    .frame(maxWidth: .infinity)
+                    .padding(.vertical, 8)
+                    .padding(.horizontal, 6)
+                    .foregroundColor(isSelected ? AppTheme.Colors.primaryText : AppTheme.Colors.secondaryText)
+                    .background(
+                        Capsule(style: .continuous)
+                            .fill(isSelected ? Color.white : Color.clear)
+                    )
                 }
-            }
-            
-            FilterableStatCard(
-                filter: .lowStock,
-                title: "Закінчуються",
-                value: "\(adminViewModel.stockItems.filter { $0.isActive && $0.currentStock > 0 && $0.currentStock <= $0.minStock }.count)",
-                icon: "exclamationmark.circle.fill",
-                color: .orange,
-                isSelected: selectedFilter == .lowStock
-            ) {
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                    selectedFilter = .lowStock
-                }
+                .buttonStyle(.plain)
             }
         }
+        .padding(4)
+        .background(
+            Capsule(style: .continuous)
+                .fill(Color(UIColor.systemGray5))
+        )
     }
     
     private func loadInventoryData() {
         // Загружаем данные при появлении
         // adminViewModel уже загружает данные при инициализации
         NSLog("🔄 ProcedureInventoryView: Загружаем данные склада")
-    }
-}
-
-struct InventoryStatCard: View {
-    let title: String
-    let value: String
-    let icon: String
-    let color: Color
-    
-    var body: some View {
-        VStack(spacing: 4) {
-            Image(systemName: icon)
-                .font(.title2)
-                .foregroundColor(color)
-            
-            Text(value)
-                .font(.headline)
-                .fontWeight(.semibold)
-            
-            Text(title)
-                .font(.caption)
-                .foregroundColor(.secondary)
-                .multilineTextAlignment(.center)
-        }
-        .frame(maxWidth: .infinity)
-        .padding(.vertical, 12)
-        .background(Color(.systemBackground))
-        .cornerRadius(12)
-        .shadow(color: .black.opacity(0.05), radius: 2, x: 0, y: 1)
-    }
-}
-
-struct FilterableStatCard: View {
-    let filter: InventoryFilter
-    let title: String
-    let value: String
-    let icon: String
-    let color: Color
-    let isSelected: Bool
-    let action: () -> Void
-    
-    var body: some View {
-        Button(action: action) {
-            VStack(spacing: 4) {
-                Image(systemName: icon)
-                    .font(.title2)
-                    .foregroundColor(isSelected ? .white : color)
-                    .scaleEffect(isSelected ? 1.1 : 1.0)
-                
-                Text(value)
-                    .font(.headline)
-                    .fontWeight(.semibold)
-                    .foregroundColor(isSelected ? .white : .primary)
-                
-                Text(title)
-                    .font(.caption)
-                    .foregroundColor(isSelected ? .white.opacity(0.9) : .secondary)
-                    .multilineTextAlignment(.center)
-            }
-            .frame(maxWidth: .infinity)
-            .padding(.vertical, 12)
-            .background(
-                Group {
-                    if isSelected {
-                        LinearGradient(
-                            colors: [color, color.opacity(0.7)],
-                            startPoint: .topLeading,
-                            endPoint: .bottomTrailing
-                        )
-                    } else {
-                        Color(.systemBackground)
-                    }
-                }
-            )
-            .cornerRadius(12)
-            .shadow(
-                color: isSelected ? color.opacity(0.3) : .black.opacity(0.05),
-                radius: isSelected ? 6 : 2,
-                x: 0,
-                y: isSelected ? 4 : 1
-            )
-            .scaleEffect(isSelected ? 1.05 : 1.0)
-        }
-        .buttonStyle(PlainButtonStyle())
-        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
     }
 }
 
@@ -367,7 +336,7 @@ struct StockItemDetailView: View {
                             .font(.title)
                             .fontWeight(.bold)
                         
-                        Text("Препарат для процедур")
+                        Text("Препарат для услуг")
                             .font(.subheadline)
                             .foregroundColor(.secondary)
                     }
@@ -542,12 +511,21 @@ struct StockItemDetailView: View {
                 ToolbarItem(placement: .navigationBarTrailing) {
                     Button("Закрити") {
                         dismiss()
+                    }
+                }
             }
-        }
+            .alert("Видалити препарат?", isPresented: $showDeleteAlert) {
+                Button("Видалити", role: .destructive) {
+                    adminViewModel.deleteStockItem(stockItem)
+                    dismiss()
+                }
+                Button("Скасувати", role: .cancel) { }
+            } message: {
+                Text("Цю дію неможливо скасувати. Історія руху збережеться для довідки.")
             }
         }
     }
-    
+
     private var stockStatusColor: Color {
         if stockItem.isExpired { return .red }
         if stockItem.isLowStock { return .orange }
@@ -803,8 +781,8 @@ struct AddStockItemView: View {
                 
                 // СВЯЗЬ С ПРОЦЕДУРАМИ
                 if !adminViewModel.procedureCategories.filter({ $0.isActive }).isEmpty {
-                    Section("Зв'язок з процедурами") {
-                        Text("Оберіть процедури, в яких використовується цей препарат:")
+                    Section("Зв'язок з услугами") {
+                        Text("Оберіть услуги, в яких використовується цей препарат:")
                             .font(.caption)
                             .foregroundColor(.secondary)
                         
@@ -846,7 +824,7 @@ struct AddStockItemView: View {
                         }
                         
                         if !selectedProcedureCategories.isEmpty {
-                            Text("При створенні записів з обраними процедурами буде автоматично списуватись цей препарат зі складу")
+                            Text("При створенні записів з обраними услугами буде автоматично списуватись цей препарат зі складу")
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                                 .padding(.top, 8)
@@ -961,9 +939,9 @@ struct AddStockItemView: View {
             print("📈 Создана транзакция поступления: +\(stockItem.currentStock) \(stockItem.unitType.displayName)")
         }
         
-        // Связываем препарат с выбранными процедурами
+        // Связываем препарат с выбранными услугами
         if !selectedProcedureCategories.isEmpty {
-            print("🔗 Связываем с процедурами: \(selectedProcedureCategories.count)")
+            print("🔗 Связываем с услугами: \(selectedProcedureCategories.count)")
             adminViewModel.linkStockItemToProcedures(stockItem.id, selectedProcedureCategories)
             
             // Показываем уведомление о настройке цен

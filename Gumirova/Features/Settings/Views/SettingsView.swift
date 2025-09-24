@@ -3,6 +3,10 @@ import SwiftUI
 typealias ThemeKit = AppTheme
 
 struct SettingsView: View {
+    private let navigationTitleKey: LocalizedStringKey
+    private let headerContent: AnyView
+    private let footerContent: AnyView
+
     @EnvironmentObject var adminViewModel: AdminViewModel
     @StateObject private var backupService = BackupService.shared
     @State private var showingBackupList = false
@@ -18,6 +22,16 @@ struct SettingsView: View {
     @AppStorage("birthday_notifications_enabled") private var birthdayNotificationsEnabled = true
     @AppStorage("daily_reports_enabled") private var dailyReportsEnabled = true
     @AppStorage("daily_reports_time") private var dailyReportsTime = "23:00"
+    
+    init(
+        navigationTitle: LocalizedStringKey = "Налаштування",
+        header: AnyView = AnyView(EmptyView()),
+        footer: AnyView = AnyView(EmptyView())
+    ) {
+        self.navigationTitleKey = navigationTitle
+        self.headerContent = header
+        self.footerContent = footer
+    }
     
     enum AppTheme: String, CaseIterable {
     case light = "light"
@@ -45,6 +59,7 @@ struct SettingsView: View {
         NavigationView {
             ScrollView {
                 LazyVStack(spacing: 16) {
+                    headerContent
                     // MARK: - Основные настройки
                     SettingsSection(title: "Основні налаштування", icon: "gear") {
                         VStack(spacing: 12) {
@@ -107,10 +122,10 @@ struct SettingsView: View {
                 
                             Divider()
                             
-                            // Процедуры
+                            // Услуги
                              SettingsNavigationRow(
                                 icon: "scissors",
-                                title: "Процедури",
+                                title: "Услуги",
                                 subtitle: "Налаштування та управління",
                                   color: ThemeKit.Colors.error
                             ) {
@@ -137,11 +152,11 @@ struct SettingsView: View {
                              SettingsRow(
                                 icon: "doc.text",
                                 title: "Завантажити дані з прайсу",
-                                subtitle: "Процедури та препарати зі встановленими цінами",
+                                subtitle: "Услуги та препарати зі встановленими цінами",
                                   color: ThemeKit.Colors.success
                             ) {
                                 VStack(spacing: 12) {
-                                    Text("Завантажить всі процедури та препарати з вашого прайсу.")
+                                    Text("Завантажить всі услуги та препарати з вашого прайсу.")
                                         .font(.subheadline)
                                         .multilineTextAlignment(.center)
                                     
@@ -165,19 +180,21 @@ struct SettingsView: View {
                     SettingsSection(title: "Про додаток", icon: "info.circle") {
                         VStack(spacing: 12) {
                             AppInfoView()
+                        }
                     }
-                }
-                
+                    
+                    footerContent
                     // Дополнительное пространство снизу
                     Color.clear.frame(height: 50)
                 }
                 .padding(.horizontal, 16)
                 .padding(.vertical, 8)
             }
+            .navigationTitle(navigationTitleKey)
             .navigationBarTitleDisplayMode(.large)
-        .sheet(isPresented: $showingBackupList) {
-            BackupListView(backupService: backupService)
-        }
+            .sheet(isPresented: $showingBackupList) {
+                BackupListView(backupService: backupService)
+            }
             .sheet(isPresented: $showingProcedureSettings) {
                 ProcedureSettingsView()
                     .environmentObject(adminViewModel)
@@ -185,22 +202,22 @@ struct SettingsView: View {
             .sheet(isPresented: $showingCabinetSettings) {
                 CabinetSettingsView()
                     .environmentObject(adminViewModel)
-        }
-        .onAppear {
-            print("DEBUG: SettingsView загружен")
-        }
-        .onChange(of: adminViewModel.shouldShowProcedureSettings) { shouldShow in
-            if shouldShow {
-                print("DEBUG: SettingsView получил флаг открытия настроек процедур")
-                DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
-                    print("DEBUG: Открываем настройки процедур")
-                    showingProcedureSettings = true
-                    // Сбрасываем флаг
-                    adminViewModel.shouldShowProcedureSettings = false
+            }
+            .onAppear {
+                print("DEBUG: SettingsView загружен")
+            }
+            .onChange(of: adminViewModel.shouldShowProcedureSettings) { shouldShow in
+                if shouldShow {
+                    print("DEBUG: SettingsView получил флаг открытия настроек услуг")
+                    DispatchQueue.main.asyncAfter(deadline: .now() + 0.5) {
+                        print("DEBUG: Открываем настройки услуг")
+                        showingProcedureSettings = true
+                        // Сбрасываем флаг
+                        adminViewModel.shouldShowProcedureSettings = false
+                    }
                 }
             }
         }
-    }
     }
 }
 
@@ -413,16 +430,20 @@ struct ProcedureCategoriesScreen: View {
             List {
                 if adminViewModel.procedureCategories.isEmpty {
                     VStack(spacing: 16) {
-                        Text("Немає категорій процедур").foregroundColor(.secondary)
+                        Text("Немає категорій услуг").foregroundColor(.secondary)
                         Text("Натисніть + щоб додати нову категорію").foregroundColor(.secondary)
                             .font(.caption)
                     }
                     .padding()
                 } else {
                     ForEach(adminViewModel.procedureCategories) { category in
-                        NavigationLink(destination: ProcedureCategoryDetailView(category: category)) {
+                        Button {
+                            editingCategory = category
+                        } label: {
                             ProcedureCategorySimpleRow(category: category)
                         }
+                        .buttonStyle(.plain)
+                        .contentShape(Rectangle())
                         .swipeActions(edge: .trailing, allowsFullSwipe: false) {
                             Button(role: .destructive) {
                                 adminViewModel.deleteProcedureCategory(category)
@@ -496,133 +517,6 @@ struct ProcedureCategorySimpleRow: View {
     }
 }
 
-// MARK: - Category Detail View
-struct ProcedureCategoryDetailView: View {
-    let category: ProcedureCategory
-    @EnvironmentObject var adminViewModel: AdminViewModel
-    
-    var body: some View {
-        List {
-            Section(header: Text("Інформація")) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(category.name)
-                        .font(.title2)
-                        .fontWeight(.bold)
-                    
-                    Text(category.description)
-                        .font(.body)
-                        .foregroundColor(.secondary)
-                    
-                            HStack {
-                        Text("Зон: \(category.zones.count)")
-                            .font(.caption)
-                            .padding(.horizontal, 8)
-                            .padding(.vertical, 2)
-                            .background(Color.blue.opacity(0.15))
-                            .foregroundColor(.blue)
-                            .cornerRadius(4)
-                        
-                        Spacer()
-                    }
-                }
-                .padding(.vertical, 4)
-            }
-            
-            Section(header: Text("Зони")) {
-                ForEach(category.zones) { zone in
-                    NavigationLink(destination: ProcedureZoneDetailView(zone: zone, category: category)) {
-                        VStack(alignment: .leading, spacing: 4) {
-                            Text(zone.name)
-                                .font(.title2)
-                                .fontWeight(.bold)
-                            
-                            Text("\(zone.preparations.count) препаратів")
-                                .font(.caption)
-                                .foregroundColor(.secondary)
-                        }
-                        .padding(.vertical, 2)
-                    }
-                }
-            }
-        }
-        .navigationTitle(category.name)
-        .navigationBarTitleDisplayMode(.inline)
-    }
-}
-
-// MARK: - Zone Detail View
-struct ProcedureZoneDetailView: View {
-    let zone: ProcedureZone
-    let category: ProcedureCategory
-    @EnvironmentObject var adminViewModel: AdminViewModel
-    @State private var showEditZone = false
-    @State private var editingPreparation: ZonePreparation?
-    
-    var body: some View {
-        List {
-            Section(header: Text("Інформація")) {
-                VStack(alignment: .leading, spacing: 8) {
-                    Text(zone.name)
-                        .font(.title2)
-                        .fontWeight(.bold)
-                }
-                .padding(.vertical, 4)
-            }
-            
-            Section(header: Text("Препарати")) {
-                ForEach(zone.preparations) { preparation in
-                    VStack(alignment: .leading, spacing: 4) {
-                        HStack {
-                            Text(preparation.displayName)
-                                .font(.headline)
-                            Spacer()
-                            Button(action: { editingPreparation = preparation }) {
-                                Image(systemName: "pencil")
-                                    .foregroundColor(.blue)
-                            }
-                            .buttonStyle(.plain)
-                        }
-                        
-                        HStack {
-                            if !preparation.volume.isEmpty {
-                                Text(preparation.volume)
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                            Spacer()
-                            if !preparation.notes.isEmpty {
-                                Text("Примітки: \(preparation.notes)")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                            }
-                        }
-                    }
-                    .padding(.vertical, 2)
-                }
-            }
-        }
-        .navigationTitle(zone.name)
-        .navigationBarTitleDisplayMode(.inline)
-        .toolbar {
-            ToolbarItem(placement: .navigationBarTrailing) {
-                Button("Редагувати") {
-                    showEditZone = true
-                }
-            }
-        }
-        .sheet(isPresented: $showEditZone) {
-            if let categoryIndex = adminViewModel.procedureCategories.firstIndex(where: { $0.id == category.id }),
-               let zoneIndex = adminViewModel.procedureCategories[categoryIndex].zones.firstIndex(where: { $0.id == zone.id }) {
-                ProcedureZoneEditView(
-                    zone: $adminViewModel.procedureCategories[categoryIndex].zones[zoneIndex],
-                    category: adminViewModel.procedureCategories[categoryIndex],
-                    isNew: false
-                )
-            }
-        }
-    }
-}
-
 // MARK: - Preparation Row
 struct PreparationDetailRow: View {
     let preparation: ZonePreparation
@@ -687,9 +581,15 @@ struct ProcedureCategoryEditView: View {
                             VStack(alignment: .leading, spacing: 4) {
                                 Text(zone.name)
                                     .font(.headline)
-                                Text("\(zone.preparations.count) препаратів")
+                                if zone.usesFixedPrice {
+                                    Text("Фіксована вартість: ₴\(String(format: "%.0f", zone.fixedPrice))")
                                         .font(.caption)
                                         .foregroundColor(.secondary)
+                                } else {
+                                    Text("\(zone.preparations.count) препаратів")
+                                        .font(.caption)
+                                        .foregroundColor(.secondary)
+                                }
                             }
                             Spacer()
                             Button(action: { editingZone = zone }) {
@@ -763,44 +663,63 @@ struct ProcedureZoneEditView: View {
             Form {
                 Section(header: Text("Інформація про зону")) {
                     TextField("Назва зони", text: $zone.name)
+
+                    Toggle("Фіксована вартість", isOn: $zone.usesFixedPrice)
+                        .tint(.blue)
+
+                    if zone.usesFixedPrice {
+                        HStack {
+                            Text("Ціна зони")
+                            Spacer()
+                            TextField("0", value: $zone.fixedPrice, format: .number)
+                                .keyboardType(.decimalPad)
+                                .multilineTextAlignment(.trailing)
+                                .frame(width: 120)
+                            Text("UAH")
+                                .font(.caption)
+                                .foregroundColor(.secondary)
+                        }
+                    }
                 }
                 
-                Section(header: Text("Препарати")) {
-                    ForEach(zone.preparations) { preparation in
-                        VStack(alignment: .leading, spacing: 4) {
-                            HStack {
-                                Text(preparation.displayName)
-                                    .font(.headline)
-                                Spacer()
-                                Button(action: { editingPreparation = preparation }) {
-                                    Image(systemName: "pencil")
-                                        .foregroundColor(.blue)
+                if !zone.usesFixedPrice {
+                    Section(header: Text("Препарати")) {
+                        ForEach(zone.preparations) { preparation in
+                            VStack(alignment: .leading, spacing: 4) {
+                                HStack {
+                                    Text(preparation.displayName)
+                                        .font(.headline)
+                                    Spacer()
+                                    Button(action: { editingPreparation = preparation }) {
+                                        Image(systemName: "pencil")
+                                            .foregroundColor(.blue)
+                                    }
+                                    .buttonStyle(.plain)
                                 }
-                                .buttonStyle(.plain)
+                                
+                                HStack {
+                                    if !preparation.volume.isEmpty {
+                                        Text(preparation.volume)
+                                            .font(.caption)
+                                            .foregroundColor(.secondary)
+                                    }
+                                    Spacer()
+                                    if !preparation.notes.isEmpty {
+                                        Text("Примітки: \(preparation.notes)")
+                                            .font(.caption)
+                                            .foregroundColor(.secondary)
+                                    }
+                                }
                             }
-                            
-                            HStack {
-                                if !preparation.volume.isEmpty {
-                                    Text(preparation.volume)
-                                        .font(.caption)
-                                        .foregroundColor(.secondary)
-                                }
-                                Spacer()
-                                if !preparation.notes.isEmpty {
-                                    Text("Примітки: \(preparation.notes)")
-                                    .font(.caption)
-                                    .foregroundColor(.secondary)
-                                }
-                            }
+                            .padding(.vertical, 2)
                         }
-                        .padding(.vertical, 2)
-                    }
-                    .onDelete { indexSet in
-                        zone.preparations.remove(atOffsets: indexSet)
-                    }
-                    
-                    Button(action: { showAddPreparation = true }) {
-                        Label("Додати препарат", systemImage: "plus")
+                        .onDelete { indexSet in
+                            zone.preparations.remove(atOffsets: indexSet)
+                        }
+                        
+                        Button(action: { showAddPreparation = true }) {
+                            Label("Додати препарат", systemImage: "plus")
+                        }
                     }
                 }
             }
@@ -875,7 +794,7 @@ struct ZonePreparationEditView: View {
                     TextField("Об'єм (наприклад: 1мл)", text: $preparation.volume)
                 
                     HStack {
-                        Text("Ціна процедури")
+                        Text("Ціна услуги")
                         Spacer()
                         TextField("0", value: $preparation.procedurePrice, format: .number)
                             .keyboardType(.decimalPad)
@@ -888,7 +807,7 @@ struct ZonePreparationEditView: View {
                 }
                 
                 // Новая секция для связи со складом
-                Section(header: Text("Зв'язок зі складом"), footer: Text("При виборі цього препарату в процедурі буде автоматично списуватись вибраний препарат зі складу")) {
+                Section(header: Text("Зв'язок зі складом"), footer: Text("При виборі цього препарату в услугі буде автоматично списуватись вибраний препарат зі складу")) {
                     Menu {
                         Button("Не пов'язувати") {
                             selectedStockItem = nil
@@ -1638,7 +1557,7 @@ struct BackupRowView: View {
                                 BackupContentChip(icon: "person.2.fill", label: "Клиенты", color: .blue)
                                 BackupContentChip(icon: "calendar", label: "Записи", color: .green)
                                 BackupContentChip(icon: "cube.box", label: "Товары", color: .orange)
-                                BackupContentChip(icon: "scissors", label: "Процедуры", color: .purple)
+                                BackupContentChip(icon: "scissors", label: "Услуги", color: .purple)
                             }
                             .padding(.horizontal, 2)
                         }
@@ -2292,7 +2211,7 @@ struct AppInfoView: View {
                     .font(.headline)
                     .foregroundColor(.primary)
                 
-                Text("Професійний інструмент для управління косметологічною практикою. Веде облік клієнтів, записів, процедур та складу.")
+                Text("Професійний інструмент для управління косметологічною практикою. Веде облік клієнтів, записів, услуг та складу.")
                     .font(.subheadline)
                     .foregroundColor(.secondary)
                     .multilineTextAlignment(.center)
@@ -2331,7 +2250,7 @@ struct ProcedureSettingsView: View {
     var body: some View {
         NavigationView {
             ProcedureCategoriesScreen()
-                .navigationTitle("Категорії процедур")
+                .navigationTitle("Категорії услуг")
                 .navigationBarTitleDisplayMode(.large)
                 .toolbar {
                     ToolbarItem(placement: .navigationBarLeading) {

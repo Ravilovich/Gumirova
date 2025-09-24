@@ -2,7 +2,7 @@
 //  AnalyticsView.swift
 //  Gumirova
 //
-//  Created by Ренат Гумиров on 24.06.2025.
+//  
 //
 
 import SwiftUI
@@ -16,7 +16,7 @@ enum AnalyticsSection: String, CaseIterable, Identifiable {
     var id: String { rawValue }
 }
 
-// MARK: - MAIN ANALYTICS VIEW
+// MAIN ANALYTICS VIEW
 struct AnalyticsView: View {
     @EnvironmentObject var clientsViewModel: ClientsViewModel
     @EnvironmentObject var appointmentsViewModel: AppointmentsViewModel
@@ -25,74 +25,62 @@ struct AnalyticsView: View {
     @State private var selectedSection: AnalyticsSection = .analytics
     @State private var refreshTrigger = 0 // Для принудительного обновления
     
-    private var sectionGradient: LinearGradient {
-        AppTheme.Colors.primaryGradient
-    }
-    
-    private var periodGradient: LinearGradient {
-        LinearGradient(colors: [AppTheme.Colors.warning, AppTheme.Colors.error], startPoint: .leading, endPoint: .trailing)
-    }
-    
     var body: some View {
         NavigationView {
             VStack(spacing: 0) {
-                // Стильный переключатель типов аналитики
-                ScrollView(.horizontal, showsIndicators: false) {
-                    HStack(spacing: 12) {
+                VStack(spacing: 16) {
+                    HStack(alignment: .center, spacing: 12) {
+                        VStack(alignment: .leading, spacing: 4) {
+                            Text("Аналітика")
+                                .font(AppTheme.Typography.title2)
+                                .foregroundColor(AppTheme.Colors.primaryText)
+                            Text(selectedSection.rawValue)
+                                .font(AppTheme.Typography.subheadline)
+                                .foregroundColor(AppTheme.Colors.secondaryText)
+                        }
+                        Spacer()
+                        NavigationLink(
+                            destination: AnalyticsStatusView()
+                                .environmentObject(clientsViewModel)
+                                .environmentObject(appointmentsViewModel)
+                                .environmentObject(adminViewModel)
+                        ) {
+                            Image(systemName: "checkmark.shield.fill")
+                                .font(.system(size: 18, weight: .semibold))
+                                .foregroundColor(AppTheme.Colors.success)
+                                .frame(width: 36, height: 36)
+                                .background(
+                                    Circle()
+                                        .fill(AppTheme.Colors.success.opacity(0.12))
+                                )
+                        }
+                        .buttonStyle(PlainButtonStyle())
+                        .accessibilityLabel("Статус аналітики")
+                    }
+
+                    Picker("Розділ аналітики", selection: $selectedSection) {
                         ForEach(AnalyticsSection.allCases, id: \.self) { section in
-                            Button(action: {
-                                withAnimation(.spring(response: 0.4, dampingFraction: 0.8)) {
-                                    selectedSection = section
-                                }
-                            }) {
-                                Text(section.rawValue)
-                                    .font(.system(size: 14, weight: .semibold))
-                                    .padding(.horizontal, 20)
-                                    .padding(.vertical, 12)
-                                    .background(
-                                        RoundedRectangle(cornerRadius: 25)
-                                            .fill(selectedSection == section ? AnyShapeStyle(sectionGradient) : AnyShapeStyle(Color(.systemGray6)))
-                                            .shadow(color: selectedSection == section ? .blue.opacity(0.3) : .clear, radius: 6, x: 0, y: 3)
-                                    )
-                                    .foregroundColor(selectedSection == section ? .white : AppTheme.Colors.secondaryText)
-                                    .scaleEffect(selectedSection == section ? 1.05 : 1.0)
-                            }
-                            .buttonStyle(PlainButtonStyle())
+                            Text(section.rawValue).tag(section)
                         }
                     }
-                    .padding(.horizontal, 20)
-                }
-                .padding(.vertical, 8)
-                
-                // Стильный переключатель периодов (только для финансовой аналитики)
-                if selectedSection == .analytics {
-                    ScrollView(.horizontal, showsIndicators: false) {
-                        HStack(spacing: 8) {
+                    .pickerStyle(.segmented)
+                    .tint(AppTheme.Colors.primary)
+                    .labelsHidden()
+
+                    if selectedSection == .analytics {
+                        Picker("Період", selection: $selectedPeriod) {
                             ForEach(AnalyticsPeriod.allCases, id: \.self) { period in
-                                Button(action: {
-                                    withAnimation(.spring(response: 0.3, dampingFraction: 0.8)) {
-                                        selectedPeriod = period
-                                    }
-                                }) {
-                                    Text(period.displayName)
-                                        .font(.system(size: 13, weight: .medium))
-                                        .padding(.horizontal, 16)
-                                        .padding(.vertical, 10)
-                                        .background(
-                                            RoundedRectangle(cornerRadius: 20)
-                                                .fill(selectedPeriod == period ? AnyShapeStyle(periodGradient) : AnyShapeStyle(Color(.systemGray5)))
-                                                .shadow(color: selectedPeriod == period ? .orange.opacity(0.3) : .clear, radius: 4, x: 0, y: 2)
-                                        )
-                                    .foregroundColor(selectedPeriod == period ? .white : AppTheme.Colors.secondaryText)
-                                        .scaleEffect(selectedPeriod == period ? 1.03 : 1.0)
-                                }
-                                .buttonStyle(PlainButtonStyle())
+                                Text(period.displayName).tag(period)
                             }
                         }
-                        .padding(.horizontal, 20)
+                        .pickerStyle(.segmented)
+                        .tint(AppTheme.Colors.warning)
+                        .labelsHidden()
                     }
-                    .padding(.bottom, 8)
                 }
+                .padding(.horizontal, 20)
+                .padding(.top, 12)
+                .padding(.bottom, 12)
                 
                 // Контент в зависимости от выбранного раздела
                 Group {
@@ -116,16 +104,7 @@ struct AnalyticsView: View {
                     }
                 }
             }
-            .navigationBarTitleDisplayMode(.large)
-            .toolbar {
-                ToolbarItem(placement: .navigationBarTrailing) {
-                    NavigationLink(destination: AnalyticsStatusView().environmentObject(clientsViewModel).environmentObject(appointmentsViewModel).environmentObject(adminViewModel)) {
-                        Image(systemName: "checkmark.shield.fill")
-                            .font(.system(size: 18))
-                            .foregroundColor(AppTheme.Colors.success)
-                    }
-                }
-            }
+            .toolbar(.hidden, for: .navigationBar)
             .onReceive(NotificationCenter.default.publisher(for: .appointmentsDataChanged)) { _ in
                 print("🔄 AnalyticsView: Получено уведомление об изменении записей")
                 refreshTrigger += 1
@@ -143,7 +122,7 @@ struct AnalyticsView: View {
     }
 }
 
-// MARK: - FINANCIAL ANALYTICS TAB VIEW
+// FINANCIAL ANALYTICS TAB VIEW
 struct FinancialAnalyticsTabView: View {
     let selectedPeriod: AnalyticsPeriod
     @EnvironmentObject var clientsViewModel: ClientsViewModel
@@ -226,7 +205,7 @@ struct FinancialAnalyticsTabView: View {
     }
 }
 
-// MARK: - CLIENT ANALYTICS VIEW
+// CLIENT ANALYTICS VIEW
 struct ClientAnalyticsView: View {
     @EnvironmentObject var clientsViewModel: ClientsViewModel
     @EnvironmentObject var appointmentsViewModel: AppointmentsViewModel
@@ -333,10 +312,10 @@ struct ClientAnalyticsView: View {
     }
 }
 
-// MARK: - PLACEHOLDER VIEWS FOR OTHER ANALYTICS
+//  PLACEHOLDER VIEWS FOR OTHER ANALYTICS
 struct ProductAnalyticsView: View {
     @EnvironmentObject var adminViewModel: AdminViewModel
-    
+
     var body: some View {
         ScrollView {
             VStack(spacing: 20) {
@@ -368,7 +347,7 @@ struct ServiceAnalyticsView: View {
                     .font(.largeTitle)
                     .fontWeight(.bold)
                 
-                Text("Тут буде аналітика послуг:\n• Завантаження календаря\n• Ефективність роботи\n• Час процедур\n• Популярність послуг")
+                Text("Тут буде аналітика послуг:\n• Завантаження календаря\n• Ефективність роботи\n• Час услуг\n• Популярність послуг")
                     .font(.title3)
                     .multilineTextAlignment(.center)
                     .foregroundColor(.secondary)
@@ -493,7 +472,7 @@ struct FinancialOverviewView: View {
                 // График выручки
                 RevenueChartView(analytics: analytics, period: period)
                 
-                // Топ процедуры
+                // Топ услуги
                 TopProceduresView(analytics: analytics)
                 
                 // Сравнение с прошлым периодом
@@ -689,7 +668,7 @@ struct FinancialAnalytics {
         // Дневная выручка
         let dailyRevenue = calculateDailyRevenue(appointments: periodAppointments, dateRange: dateRange)
         
-        // Топ процедуры
+        // Топ услуги
         let topProcedures = calculateTopProcedures(appointments: periodAppointments)
         
         // Аналитика препаратов (заглушка)
@@ -826,7 +805,7 @@ struct TopProceduresView: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Топ процедури")
+            Text("Топ услуги")
                 .font(.headline)
                 .fontWeight(.semibold)
             
@@ -845,7 +824,7 @@ struct TopProceduresView: View {
                             Text(procedure.categoryName)
                                 .font(.subheadline)
                                 .fontWeight(.medium)
-                            Text("\(procedure.procedureCount) процедур")
+                            Text("\(procedure.procedureCount) услуг")
                                 .font(.caption)
                                 .foregroundColor(.secondary)
                         }
@@ -997,7 +976,7 @@ struct RevenueAnalysisView: View {
                 // Доходы по дням недели
                 WeeklyRevenueView(analytics: analytics)
                 
-                // Сравнение доходов по процедурам
+                // Сравнение доходов по услугам
                 ProcedureRevenueComparisonView(analytics: analytics)
                 
                 // Среднемесячная динамика
@@ -1100,7 +1079,7 @@ struct RevenueSummaryView: View {
                 MetricCard(
                     title: "Кількість записів",
                     value: "\(analytics.appointmentCount)",
-                    subtitle: "Проведено процедур",
+                    subtitle: "Проведено услуг",
                     color: .blue
                 )
                 
@@ -1212,7 +1191,7 @@ struct ProcedureRevenueComparisonView: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            Text("Порівняння доходів по процедурам")
+            Text("Порівняння доходів по услугам")
                 .font(.headline)
                 .fontWeight(.semibold)
             
@@ -1221,7 +1200,7 @@ struct ProcedureRevenueComparisonView: View {
                     ForEach(analytics.topProcedures.prefix(8), id: \.categoryName) { procedure in
                         BarMark(
                             x: .value("Виручка", procedure.totalRevenue),
-                            y: .value("Процедура", procedure.categoryName)
+                            y: .value("Услуга", procedure.categoryName)
                         )
                         .foregroundStyle(.green.gradient)
                         .cornerRadius(4)
@@ -1241,7 +1220,7 @@ struct ProcedureRevenueComparisonView: View {
                     }
                 }
             } else {
-                EmptyChartView(message: "Немає даних про процедури")
+                EmptyChartView(message: "Немає даних про услуги")
             }
         }
         .padding()
@@ -1363,7 +1342,7 @@ struct CategoryProfitabilityView: View {
                         Text(procedure.categoryName)
                             .font(.subheadline)
                             .fontWeight(.medium)
-                        Text("\(procedure.procedureCount) процедур")
+                        Text("\(procedure.procedureCount) услуг")
                             .font(.caption)
                             .foregroundColor(.secondary)
                     }
@@ -1439,8 +1418,8 @@ struct ProfitRecommendationsView: View {
             LazyVStack(alignment: .leading, spacing: 8) {
                 RecommendationRow(
                     icon: "arrow.up.circle.fill",
-                    title: "Збільшити процедури з високою маржею",
-                    subtitle: "Фокус на процедури з маржею >60%",
+                    title: "Збільшити услуги з високою маржею",
+                    subtitle: "Фокус на услуги з маржею >60%",
                     color: .green
                 )
                 
@@ -2551,7 +2530,7 @@ struct ClientAnalytics {
             ),
             RetentionRecommendation(
                 title: "Персоналізація послуг",
-                description: "Адаптувати процедури під індивідуальні потреби",
+                description: "Адаптувати услуги під індивідуальні потреби",
                 icon: "person.fill.checkmark",
                 priority: .high
             ),

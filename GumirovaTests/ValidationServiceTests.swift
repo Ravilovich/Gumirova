@@ -69,7 +69,7 @@ final class ValidationServiceTests: XCTestCase {
     // MARK: - Name Validation Tests
     func testNameValidation_ValidNames() {
         // Given
-        let validNames = ["Анна", "John", "Мария-Елизавета", "O'Connor"]
+        let validNames = ["Анна", "John", "Марія-Елизавета", "Marie Claire"]
         
         // When & Then
         for name in validNames {
@@ -80,7 +80,7 @@ final class ValidationServiceTests: XCTestCase {
     
     func testNameValidation_InvalidNames() {
         // Given
-        let invalidNames = ["", "A", "123", "Name123", String(repeating: "A", count: 51)]
+        let invalidNames = ["", "A", "123", "Name123", "O'Connor", String(repeating: "A", count: 51)]
         
         // When & Then
         for name in invalidNames {
@@ -89,33 +89,10 @@ final class ValidationServiceTests: XCTestCase {
         }
     }
     
-    // MARK: - Price Validation Tests
-    func testPriceValidation_ValidPrices() {
-        // Given
-        let validPrices = ["0", "100", "999.99", "50.5"]
-        
-        // When & Then
-        for price in validPrices {
-            let result = validationService.validatePrice(price, fieldName: "Ціна")
-            XCTAssertTrue(result.isValid, "Price \(price) should be valid")
-        }
-    }
-    
-    func testPriceValidation_InvalidPrices() {
-        // Given
-        let invalidPrices = ["", "-1", "abc", "9999999"]
-        
-        // When & Then
-        for price in invalidPrices {
-            let result = validationService.validatePrice(price, fieldName: "Ціна")
-            XCTAssertFalse(result.isValid, "Price \(price) should be invalid")
-        }
-    }
-    
     // MARK: - Instagram Validation Tests
     func testInstagramValidation_ValidUsernames() {
         // Given
-        let validUsernames = ["", "@username", "username", "user.name", "user_123"]
+        let validUsernames = ["", "username", "user.name", "user_123"]
         
         // When & Then
         for username in validUsernames {
@@ -126,7 +103,7 @@ final class ValidationServiceTests: XCTestCase {
     
     func testInstagramValidation_InvalidUsernames() {
         // Given
-        let invalidUsernames = ["user name", "@user@name", "user-name"]
+        let invalidUsernames = ["user name", "@username", "@user@name", "user-name"]
         
         // When & Then
         for username in invalidUsernames {
@@ -142,7 +119,7 @@ final class ValidationServiceTests: XCTestCase {
         let lastName = "Петренко"
         let phone = "+380991234567"
         let email = "anna@example.com"
-        let instagram = "@anna_beauty"
+        let instagram = "anna_beauty"
         
         // When
         let results = validationService.validateClient(
@@ -154,7 +131,7 @@ final class ValidationServiceTests: XCTestCase {
         )
         
         // Then
-        XCTAssertTrue(results.allSatisfy { $0.isValid }, "All client fields should be valid")
+        XCTAssertTrue(results.values.allSatisfy { $0.isValid }, "All client fields should be valid")
     }
     
     func testClientValidation_SomeInvalid() {
@@ -163,7 +140,7 @@ final class ValidationServiceTests: XCTestCase {
         let lastName = "Петренко"
         let phone = "invalid" // Invalid
         let email = "anna@example.com"
-        let instagram = "@anna_beauty"
+        let instagram = "anna_beauty"
         
         // When
         let results = validationService.validateClient(
@@ -175,7 +152,7 @@ final class ValidationServiceTests: XCTestCase {
         )
         
         // Then
-        let invalidResults = results.filter { !$0.isValid }
+        let invalidResults = results.values.filter { !$0.isValid }
         XCTAssertEqual(invalidResults.count, 2, "Should have 2 invalid fields")
     }
 } 

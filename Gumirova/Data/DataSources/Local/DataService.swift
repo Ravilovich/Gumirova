@@ -6,7 +6,7 @@ class DataService {
     private let clientsKey = "clients_key"
     private let appointmentsKey = "appointments_key"
     
-    // MARK: Products
+    //  Products
     func saveProducts(_ products: [Product]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(products) {
@@ -27,7 +27,7 @@ class DataService {
     }
 
 
-    // MARK: Clients
+    //  Clients
     func saveClients(_ clients: [Client]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(clients) {
@@ -44,7 +44,7 @@ class DataService {
         return []
     }
 
-    // MARK: Appointments
+    //  Appointments
     func saveAppointments(_ appointments: [Appointment]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(appointments) {
@@ -69,7 +69,7 @@ class DataService {
     
 
 
-    // MARK: Procedures
+    //  Procedures
     func saveProcedures(_ procedures: [Procedure]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(procedures) {
@@ -86,7 +86,7 @@ class DataService {
         return []
     }
 
-    // MARK: - Zones
+    // - Zones
     func saveZones(_ zones: [Zone]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(zones) {
@@ -105,7 +105,7 @@ class DataService {
         return []
     }
     
-    // MARK: - Data Management
+    //  Data Management
     func hasAnyData() -> Bool {
         let hasProducts = !self.loadProducts().isEmpty
         let hasClients = !self.loadClients().isEmpty
@@ -139,20 +139,20 @@ class DataService {
         let zones = self.loadZones()
         
         if !self.hasAnyData() {
-            return "📱 Данные отсутствуют\nНачните добавлять клиентов, процедуры и товары"
+            return "📱 Данные отсутствуют\nНачните добавлять клиентов, услуги и товары"
         }
         
         var summary = "📊 Данные в приложении:\n"
         summary += "👥 Клиенты: \(clients.count)\n"
         summary += "📅 Записи: \(appointments.count)\n"
-        summary += "⚕️ Процедуры: \(procedures.count)\n"
+        summary += "⚕️ Услуги: \(procedures.count)\n"
         summary += "📦 Товары: \(products.count)\n"
         summary += "🏢 Кабинеты: \(zones.count)"
         
         return summary
     }
 
-    // MARK: - Procedure Categories (NEW)
+    //  Procedure Categories (NEW)
     func saveProcedureCategories(_ categories: [ProcedureCategory]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(categories) {
@@ -171,7 +171,7 @@ class DataService {
         return []
     }
     
-    // MARK: - Stock Items
+    //  Stock Items
     func saveStockItems(_ stockItems: [StockItem]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(stockItems) {
@@ -190,7 +190,7 @@ class DataService {
         return []
     }
     
-    // MARK: - Stock Transactions
+    //  Stock Transactions
     func saveStockTransactions(_ transactions: [StockTransaction]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(transactions) {
@@ -209,13 +209,13 @@ class DataService {
         return []
     }
 
-    // MARK: - Analytics Support
+    //  Analytics Support
     func getAppointmentAnalytics(from appointments: [Appointment]) -> [ProcedureAnalytics] {
         let analytics: [String: (revenue: Double, costs: Double, count: Int)] = [:]
         
         for _ in appointments {
             // Пока что возвращаем пустую аналитику, так как AppointmentProcedure и ConstructedProcedure - разные типы
-            // TODO: Добавить аналитику когда будет интеграция нового конструктора процедур
+            // TODO: Добавить аналитику когда будет интеграция нового конструктора услуг
         }
         
         return analytics.map { (categoryName, data) in
@@ -235,7 +235,7 @@ class DataService {
         }.sorted { $0.totalProfit > $1.totalProfit }
     }
     
-    // MARK: - Client Drug Balances
+    //  Client Drug Balances
     func saveClientDrugBalances(_ balances: [ClientDrugBalance]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(balances) {
@@ -254,7 +254,7 @@ class DataService {
         return []
     }
     
-    // MARK: - Client Balance Transactions
+    //  Client Balance Transactions
     func saveClientBalanceTransactions(_ transactions: [ClientBalanceTransaction]) {
         let encoder = JSONEncoder()
         if let encoded = try? encoder.encode(transactions) {

@@ -44,12 +44,23 @@ struct ProcedureZone: Identifiable, Codable {
     var name: String               // "Міжбрів'я"
     var preparations: [ZonePreparation] // Препараты для этой зоны
     var baseDuration: Int = 30     // Базовая длительность в минутах
+    var usesFixedPrice: Bool = false // Показывать фиксированную цену без выбора препарата
+    var fixedPrice: Double = 0      // Фиксированная цена зоны, если usesFixedPrice = true
     
-    init(id: UUID = UUID(), name: String, preparations: [ZonePreparation] = [], baseDuration: Int = 30) {
+    init(
+        id: UUID = UUID(),
+        name: String,
+        preparations: [ZonePreparation] = [],
+        baseDuration: Int = 30,
+        usesFixedPrice: Bool = false,
+        fixedPrice: Double = 0
+    ) {
         self.id = id
         self.name = name
         self.preparations = preparations
         self.baseDuration = baseDuration
+        self.usesFixedPrice = usesFixedPrice
+        self.fixedPrice = fixedPrice
     }
 }
 
@@ -60,7 +71,7 @@ struct ZonePreparation: Identifiable, Codable, Hashable {
     var displayName: String        // Отображаемое имя (например, "DYSPORT 500u")
     var volume: String             // "1мл" (опционально)
     var notes: String              // Заметки (опционально)
-    var procedurePrice: Double     // 🆕 ИСПРАВЛЕНО: Цена процедуры для этого препарата
+    var procedurePrice: Double     // 🆕 ИСПРАВЛЕНО: Цена услуги для этого препарата
     
     init(id: UUID = UUID(), stockItemId: UUID, displayName: String, volume: String = "", notes: String = "", procedurePrice: Double = 0) {
         self.id = id
@@ -114,7 +125,7 @@ struct ConstructedProcedure: Identifiable, Codable {
         
         for selectedZone in selectedZones {
             if let stockItem = stockItems.first(where: { $0.id == selectedZone.preparation.stockItemId }) {
-                // 🔧 ИСПРАВЛЕНО: Все препараты работают с фиксированной ценой процедуры
+                // 🔧 ИСПРАВЛЕНО: Все препараты работают с фиксированной ценой услуги
                 let sellingPrice = selectedZone.preparation.procedurePrice
                 
                 totalSelling += sellingPrice
@@ -145,7 +156,7 @@ struct ProcedureAnalytics {
     let totalCosts: Double         // Общие затраты
     let totalProfit: Double        // Общая прибыль
     let profitMargin: Double       // Маржинальность %
-    let procedureCount: Int        // Количество процедур
+    let procedureCount: Int        // Количество услуг
     let averageCheck: Double       // Средний чек
 }
 
@@ -242,7 +253,7 @@ struct VisitDetail {
     static func parse(from procedureString: String) -> [VisitDetail] {
         var details: [VisitDetail] = []
         
-        // Разделяем процедуры по ';'
+        // Разделяем услуги по ';'
         let procedures = procedureString.components(separatedBy: ";").map { $0.trimmingCharacters(in: .whitespaces) }
         
         for procedure in procedures {
@@ -269,7 +280,7 @@ struct VisitDetail {
                 workingString.removeSubrange(prepRange)
             }
             
-            // Извлекаем подпроцедуры (...)
+            // Извлекаем подуслуги (...)
             if let subRange = workingString.range(of: #"\([^)]+\)"#, options: .regularExpression) {
                 let subString = String(workingString[subRange])
                 let subContent = subString.replacingOccurrences(of: "(", with: "").replacingOccurrences(of: ")", with: "")
@@ -277,7 +288,7 @@ struct VisitDetail {
                 workingString.removeSubrange(subRange)
             }
             
-            // Что осталось - это название процедуры
+            // Что осталось - это название услуги
             procedureName = workingString.trimmingCharacters(in: .whitespaces)
             
             let detail = VisitDetail(
@@ -475,7 +486,7 @@ enum StockUnitType: String, CaseIterable, Codable {
 
 // 🔥 УДАЛЕНО: PricingType enum - больше не используется
 
-// 🆕 Обновленная структура StockItem - упрощенная для фиксированной цены процедуры
+// 🆕 Обновленная структура StockItem - упрощенная для фиксированной цены услуги
 struct StockItem: Identifiable, Codable {
     let id: UUID
     var name: String                    // "DYSPORT 500u"
@@ -542,7 +553,7 @@ struct StockItem: Identifiable, Codable {
 // Операции со складом
 enum StockTransactionType: String, CaseIterable, Codable {
     case incoming = "Поступление"       // поступление товара
-    case consumption = "Списание"       // списание при процедуре
+    case consumption = "Списание"       // списание при услуге
     case adjustment = "Корректировка"   // ручная корректировка
     case expired = "Просрочка"          // списание просроченного
     
@@ -558,8 +569,8 @@ struct StockTransaction: Identifiable, Codable {
     let type: StockTransactionType     // тип операции
     let quantity: Int                  // количество (+ или -)
     let reason: String                 // причина операции
-    let clientId: UUID?               // ID клиента (если списание на процедуру)
-    let visitId: UUID?                // ID визита (если списание на процедуру)
+    let clientId: UUID?               // ID клиента (если списание на услугу)
+    let visitId: UUID?                // ID визита (если списание на услугу)
     let createdAt: Date               // дата операции
     let createdBy: String             // кто создал операцию
     
@@ -651,7 +662,7 @@ struct Appointment: Identifiable, Codable {
     }
 }
 
-// MARK: - NewAppointmentProcedure (для построения процедур)
+// MARK: - NewAppointmentProcedure (для построения услуг)
 struct NewAppointmentProcedure: Identifiable, Codable {
     let id: UUID
     var selectedCategory: ProcedureCategory?
@@ -698,23 +709,34 @@ struct SelectedZoneWithPrep: Identifiable, Codable {
     }
     
     var preparationName: String {
-        selectedPreparation?.displayName ?? "Оберіть препарат"
+        if zone.usesFixedPrice {
+            let priceText = NumberFormatterHelper.shared.formatCurrency(zone.fixedPrice)
+            return "Фіксована вартість: \(priceText)"
+        }
+        return selectedPreparation?.displayName ?? "Оберіть препарат"
     }
     
     var isComplete: Bool {
-        selectedPreparation != nil
+        zone.usesFixedPrice || selectedPreparation != nil
     }
     
     // 🔧 ИСПРАВЛЕНО: Эффективная цена (пользовательская или из препарата)
     var effectivePrice: Double {
+        if zone.usesFixedPrice {
+            return customPrice ?? zone.fixedPrice
+        }
         return customPrice ?? (selectedPreparation?.procedurePrice ?? 0)
     }
     
     init(id: UUID = UUID(), zone: ProcedureZone, selectedPreparation: ZonePreparation? = nil, unitsCount: Int = 1, customPrice: Double? = nil) {
         self.id = id
         self.zone = zone
-        // 🔧 ИСПРАВЛЕНО: Автоматически выбираем первый препарат если доступен
-        self.selectedPreparation = selectedPreparation ?? zone.preparations.first
+        // 🔧 ИСПРАВЛЕНО: Автоматически выбираем первый препарат если доступен и требуется
+        if zone.usesFixedPrice {
+            self.selectedPreparation = nil
+        } else {
+            self.selectedPreparation = selectedPreparation ?? zone.preparations.first
+        }
         self.unitsCount = unitsCount
         self.customPrice = customPrice
     }
@@ -734,12 +756,12 @@ enum ProductPurpose: String, Codable, CaseIterable {
         case .purchase: return "Закупка"
         case .sale: return "Продажа"
         case .`internal`: return "Внутреннее использование"
-        case .procedure: return "Процедуры"
+        case .procedure: return "Услуги"
         }
     }
 }
 
-// Тип процедуры (для совместимости)
+// Тип услуги (для совместимости)
 struct Procedure: Identifiable, Codable {
     let id: UUID
     var name: String
@@ -819,7 +841,7 @@ struct ClientDrugBalance: Identifiable, Codable {
 // Операции с остатками клиентов
 enum ClientBalanceTransactionType: String, CaseIterable, Codable {
     case purchase = "Покупка"           // покупка препарата
-    case usage = "Використання"         // использование на процедуре
+    case usage = "Використання"         // использование на услуге
     case disposal = "Утилізація"        // утилизация просроченного
     case correction = "Корекція"        // корректировка остатка
     
@@ -885,7 +907,7 @@ extension Appointment {
     }
     
     var serviceName: String {
-        get { procedures.first?.selectedCategory?.name ?? "Процедура" }
+        get { procedures.first?.selectedCategory?.name ?? "Услуга" }
         set {
             // Это read-only для совместимости
         }

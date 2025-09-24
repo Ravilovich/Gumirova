@@ -158,7 +158,7 @@ struct AddClientView: View {
         let validationResult = clientsViewModel.validateClient(newClient)
         
         if validationResult.isValid {
-            clientsViewModel.addClient(newClient)
+            await clientsViewModel.addClient(newClient)
             isLoading = false
             print("✅ Клиент успешно создан")
             dismiss()

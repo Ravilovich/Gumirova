@@ -16,6 +16,10 @@ struct ValidationResult {
         self.isValid = isValid
         self.errors = errors
     }
+
+    var errorMessage: String? {
+        errors.first
+    }
     
     static func success() -> ValidationResult {
         return ValidationResult(isValid: true)
@@ -27,6 +31,21 @@ struct ValidationResult {
     
     static func failure(_ error: String) -> ValidationResult {
         return ValidationResult(isValid: false, errors: [error])
+    }
+
+    static var valid: ValidationResult {
+        ValidationResult(isValid: true)
+    }
+
+    static func invalid(_ error: String) -> ValidationResult {
+        ValidationResult(isValid: false, errors: [error])
+    }
+
+    static func combineResults(_ results: [ValidationResult]) -> ValidationResult {
+        guard !results.isEmpty else { return .valid }
+        let allValid = results.allSatisfy { $0.isValid }
+        let aggregatedErrors = results.flatMap { $0.errors }
+        return ValidationResult(isValid: allValid, errors: aggregatedErrors)
     }
 }
 

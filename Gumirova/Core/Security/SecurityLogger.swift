@@ -4,7 +4,7 @@ import os.log
 // Импортируем AppError из BaseViewModel
 import SwiftUI
 
-// MARK: - Security Logger
+//  Security Logger
 class SecurityLogger {
     static let shared = SecurityLogger()
     
@@ -23,7 +23,7 @@ class SecurityLogger {
     
     private init() {}
     
-    // MARK: - Public Logging Methods
+    //  Public Logging Methods
     func logInfo(_ message: String, context: [String: Any]? = nil) {
         let sanitizedMessage = sanitizeMessage(message)
         let sanitizedContext = sanitizeContext(context)
@@ -137,7 +137,7 @@ class SecurityLogger {
         sendSecurityEventToMonitoring(event, severity: severity, context: sanitizedContext)
     }
     
-    // MARK: - Private Methods
+    //  Private Methods
     private func sanitizeMessage(_ message: String) -> String {
         var sanitized = message
         
@@ -207,7 +207,7 @@ class SecurityLogger {
     }
 }
 
-// MARK: - Security Event Severity
+//  Security Event Severity
 enum SecurityEventSeverity: String, CaseIterable {
     case low = "low"
     case medium = "medium"
@@ -224,7 +224,7 @@ enum SecurityEventSeverity: String, CaseIterable {
     }
 }
 
-// MARK: - Logging Extensions
+//  Logging Extensions
 extension SecurityLogger {
     func logPerformance(_ operation: String, duration: TimeInterval, context: [String: Any]? = nil) {
         let sanitizedOperation = sanitizeMessage(operation)
@@ -266,7 +266,7 @@ extension SecurityLogger {
     }
 }
 
-// MARK: - Convenience Methods
+//  Convenience Methods
 extension SecurityLogger {
     static func info(_ message: String, context: [String: Any]? = nil) {
         shared.logInfo(message, context: context)

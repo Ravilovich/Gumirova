@@ -171,7 +171,7 @@ struct AddVisitView: View {
         NavigationView {
             Form {
                 DatePicker("Дата візиту", selection: $date, displayedComponents: .date)
-                TextField("Процедура *", text: $procedure)
+                TextField("Услуга *", text: $procedure)
             }
             .navigationTitle("Додати візит")
             .navigationBarTitleDisplayMode(.inline)
@@ -191,7 +191,7 @@ struct AddVisitView: View {
                 }
             }
             .alert(isPresented: $showAlert) {
-                Alert(title: Text("Помилка"), message: Text("Вкажіть назву процедури."), dismissButton: .default(Text("OK")))
+                Alert(title: Text("Помилка"), message: Text("Вкажіть назву услуги."), dismissButton: .default(Text("OK")))
             }
         }
     }
@@ -212,7 +212,7 @@ struct VisitDetailView: View {
             if let details = parsedDetails {
                 ForEach(Array(details.enumerated()), id: \.offset) { index, detail in
                     VStack(alignment: .leading, spacing: 4) {
-                        // 1. Процедура
+                        // 1. Услуга
                         HStack {
                             Text("1.")
                                 .font(.caption)
@@ -225,7 +225,7 @@ struct VisitDetailView: View {
                             Spacer()
                         }
                         
-                        // 2. Подпроцедуры (если есть)
+                        // 2. Подуслуги (если есть)
                         if !detail.subprocedures.isEmpty {
                             HStack {
                                 Text("2.")
@@ -681,124 +681,123 @@ struct ClientsView: View {
     @State private var clientToDelete: Client? = nil
     
     var body: some View {
-        NavigationView {
-            ZStack {
-                VStack(spacing: 0) {
-                    SearchBar(text: $clientsViewModel.searchText, placeholder: "Пошук клієнта...")
-                        .padding(.horizontal)
-                        .padding(.top)
-                    LoadingStateView(
-                        state: clientsViewModel.loadingState,
-                        onRetry: {
-                            clientsViewModel.retryLoading()
-                        }
-                    ) {
-                        if clientsViewModel.filteredClients.isEmpty {
-                            VStack {
-                                Spacer()
-                                EmptyStateView(
-                                    systemImage: "person.3",
-                                    title: "Клієнтів не знайдено",
-                                    message: "Додайте першого клієнта або змініть пошук",
-                                    buttonTitle: nil,
-                                    buttonAction: nil
-                                )
-                                Spacer()
+        GeometryReader { geometry in
+            NavigationView {
+                ZStack(alignment: .bottomTrailing) {
+                    VStack(spacing: 0) {
+                        SearchBar(text: $clientsViewModel.searchText, placeholder: "Пошук клієнта...")
+                            .padding(.horizontal)
+                            .padding(.top)
+                        LoadingStateView(
+                            state: clientsViewModel.loadingState,
+                            onRetry: {
+                                clientsViewModel.retryLoading()
                             }
-                        } else {
-                            List(clientsViewModel.filteredClients, id: \.id) { client in
-                                Button(action: {
-                                    clientsViewModel.selectedClient = client
-                                }) {
-                                    ClientRowView(client: client)
+                        ) {
+                            if clientsViewModel.filteredClients.isEmpty {
+                                VStack {
+                                    Spacer()
+                                    EmptyStateView.clientsEmpty(buttonAction: {
+                                        clientsViewModel.showingAddClient = true
+                                    })
+                                    Spacer()
                                 }
-                                .buttonStyle(PlainButtonStyle())
-                                .id(client.id) // Стабильная идентификация для оптимизации
-                                // 🔥 ДОБАВЛЯЕМ SWIPE ACTIONS
-                                .swipeActions(edge: .trailing, allowsFullSwipe: false) {
-                                    Button(role: .destructive) {
-                                        clientToDelete = client
-                                        showDeleteAlert = true
-                                    } label: {
-                                        Label("Видалити", systemImage: "trash")
+                            } else {
+                                List(clientsViewModel.filteredClients, id: \.id) { client in
+                                    Button(action: {
+                                        clientsViewModel.selectedClient = client
+                                    }) {
+                                        ClientRowView(client: client)
                                     }
-                                    
-                                    Button {
-                                        editingClient = client
-                                    } label: {
-                                        Label("Редагувати", systemImage: "pencil")
+                                    .buttonStyle(PlainButtonStyle())
+                                    .id(client.id) // Стабильная идентификация для оптимизации
+                                    // 🔥 ДОБАВЛЯЕМ SWIPE ACTIONS
+                                    .swipeActions(edge: .trailing, allowsFullSwipe: false) {
+                                        Button(role: .destructive) {
+                                            clientToDelete = client
+                                            showDeleteAlert = true
+                                        } label: {
+                                            Label("Видалити", systemImage: "trash")
+                                        }
+                                        
+                                        Button {
+                                            editingClient = client
+                                        } label: {
+                                            Label("Редагувати", systemImage: "pencil")
+                                        }
+                                        .tint(.blue)
                                     }
-                                    .tint(.blue)
+                                }
+                                .listStyle(PlainListStyle())
+                                .scrollContentBackground(.hidden) // Для iOS 16+
+                                .padding(.bottom, geometry.safeAreaInsets.bottom + 96)
+                                .refreshable {
+                                    await clientsViewModel.refresh()
                                 }
                             }
-                            .listStyle(PlainListStyle())
-                            .scrollContentBackground(.hidden) // Для iOS 16+
-                            .refreshable {
-                                await clientsViewModel.refresh()
-                            }
+                        }
+                    }
+                    
+                    // FAB — всегда доступна для добавления клиента
+                    Button(action: { clientsViewModel.showingAddClient = true }) {
+                        Image(systemName: "plus")
+                            .font(.system(size: 20, weight: .semibold))
+                            .foregroundColor(.white)
+                            .frame(width: 56, height: 56)
+                    }
+                    .background(
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .fill(AppTheme.Colors.primaryGradient)
+                    )
+                    .overlay(
+                        RoundedRectangle(cornerRadius: 22, style: .continuous)
+                            .stroke(Color.white.opacity(0.3), lineWidth: 1)
+                    )
+                    .shadow(color: AppTheme.Colors.primary.opacity(0.35), radius: 14, x: 0, y: 8)
+                    .padding(.trailing, 20)
+                    .padding(.bottom, geometry.safeAreaInsets.bottom + 24)
+                    .accessibilityLabel("Додати клієнта")
+                }
+                .ignoresSafeArea(.keyboard, edges: .bottom)
+                .sheet(isPresented: $clientsViewModel.showingAddClient) {
+                    AddClientView()
+                        .environmentObject(clientsViewModel)
+                }
+                .sheet(item: $clientsViewModel.selectedClient) { client in
+                    if let index = clientsViewModel.clients.firstIndex(where: { $0.id == client.id }) {
+                        NavigationStack {
+                            ClientDetailView(client: $clientsViewModel.clients[index])
+                        }
+                    } else {
+                        Text("Клієнт не знайдений")
+                    }
+                }
+                // 🔥 НОВЫЕ SHEETS ДЛЯ РЕДАКТИРОВАНИЯ
+                .sheet(item: $editingClient) { client in
+                    if let index = clientsViewModel.clients.firstIndex(where: { $0.id == client.id }) {
+                        NavigationStack {
+                            EditClientView(client: $clientsViewModel.clients[index])
                         }
                     }
                 }
-                // FAB — плавающая кнопка
-                VStack {
-                    Spacer()
-                    HStack {
-                        Spacer()
-                        Button(action: { clientsViewModel.showingAddClient = true }) {
-                            ZStack {
-                                Circle()
-                                    .fill(AppTheme.Colors.primaryGradient)
-                                    .frame(width: 56, height: 56)
-                                    .shadow(color: AppTheme.Colors.primary.opacity(0.25), radius: 8, x: 0, y: 4)
-                                Image(systemName: "plus")
-                                    .font(.system(size: 28, weight: .bold))
-                                    .foregroundColor(.white)
+                // 🔥 ALERT ДЛЯ ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ
+                .alert("Видалити клієнта", isPresented: $showDeleteAlert) {
+                    Button("Видалити", role: .destructive) {
+                        if let client = clientToDelete {
+                            Task {
+                                await clientsViewModel.deleteClient(client)
                             }
                         }
-                        .padding(.trailing, 24)
-                        .padding(.bottom, 32)
-                        .accessibilityLabel("Додати клієнта")
                     }
-                }
-            }
-            .sheet(isPresented: $clientsViewModel.showingAddClient) {
-                AddClientView()
-                    .environmentObject(clientsViewModel)
-            }
-            .sheet(item: $clientsViewModel.selectedClient) { client in
-                if let index = clientsViewModel.clients.firstIndex(where: { $0.id == client.id }) {
-                    NavigationStack {
-                        ClientDetailView(client: $clientsViewModel.clients[index])
-                    }
-                } else {
-                    Text("Клієнт не знайдений")
-                }
-            }
-            // 🔥 НОВЫЕ SHEETS ДЛЯ РЕДАКТИРОВАНИЯ
-            .sheet(item: $editingClient) { client in
-                if let index = clientsViewModel.clients.firstIndex(where: { $0.id == client.id }) {
-                    NavigationStack {
-                        EditClientView(client: $clientsViewModel.clients[index])
-                    }
-                }
-            }
-            // 🔥 ALERT ДЛЯ ПОДТВЕРЖДЕНИЯ УДАЛЕНИЯ
-            .alert("Видалити клієнта", isPresented: $showDeleteAlert) {
-                Button("Видалити", role: .destructive) {
+                    Button("Скасувати", role: .cancel) { }
+                } message: {
                     if let client = clientToDelete {
-                        Task {
-                            await clientsViewModel.deleteClient(client)
-                        }
+                        Text("Ви впевнені, що хочете видалити клієнта \(client.fullName)?")
                     }
                 }
-                Button("Скасувати", role: .cancel) { }
-            } message: {
-                if let client = clientToDelete {
-                    Text("Ви впевнені, що хочете видалити клієнта \(client.fullName)?")
+                .onAppear {
+                    clientsViewModel.loadClientsIfNeeded()
                 }
-            }
-            .onAppear {
-                clientsViewModel.loadClientsIfNeeded()
             }
         }
     }
@@ -1084,7 +1083,7 @@ struct ClientDrugBalanceRowView: View {
                     adminViewModel.useClientDrugBalance(
                         balanceId: balance.id,
                         unitsUsed: amount,
-                        reason: "Використання на процедурі"
+                        reason: "Використання на услугі"
                     )
                     useAmount = ""
                 }

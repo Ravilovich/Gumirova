@@ -135,6 +135,7 @@ struct AppointmentsView: View {
                     appointmentsViewModel: viewModel,
                     clientsViewModel: clientsViewModel
                 )
+                .environmentObject(adminViewModel)
             }
             .sheet(item: $slotToBook, onDismiss: { slotToBook = nil }) { slot in
                 AddAppointmentView(
@@ -143,9 +144,15 @@ struct AppointmentsView: View {
                     preselectedStart: slot.start,
                     preselectedEnd: slot.end
                 )
+                .environmentObject(adminViewModel)
             }
             .sheet(item: $viewModel.editingAppointment, onDismiss: { viewModel.editingAppointment = nil }) { appointment in
-                EditAppointmentView(appointment: appointment)
+                AddAppointmentView(
+                    appointmentsViewModel: viewModel,
+                    clientsViewModel: clientsViewModel,
+                    editingAppointment: appointment
+                )
+                .environmentObject(adminViewModel)
             }
             .sheet(item: $appointmentToConduct, onDismiss: { appointmentToConduct = nil }) { appointment in
                 ConductProcedureView(appointment: .constant(appointment))

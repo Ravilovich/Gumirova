@@ -31,14 +31,14 @@ class AdminViewModel: ObservableObject {
     @Published var clients: [Client] = []
     @Published var procedureResults: [ProcedureResult] = []
     @Published var showPriceSettingReminder = false // Флаг для показа напоминания о настройке цен
-    @Published var shouldNavigateToSettings = false {
+    @Published var shouldNavigateToProfile = false {
         didSet {
-            print("DEBUG: AdminViewModel.shouldNavigateToSettings изменен на \(shouldNavigateToSettings)")
+            print("DEBUG: AdminViewModel.shouldNavigateToProfile изменен на \(shouldNavigateToProfile)")
         }
     }
-    @Published var shouldSwitchToSettingsTab = false {
+    @Published var shouldSwitchToProfileTab = false {
         didSet {
-            print("DEBUG: AdminViewModel.shouldSwitchToSettingsTab изменен на \(shouldSwitchToSettingsTab)")
+            print("DEBUG: AdminViewModel.shouldSwitchToProfileTab изменен на \(shouldSwitchToProfileTab)")
         }
     }
     @Published var shouldShowProcedureSettings = false {
@@ -57,7 +57,7 @@ class AdminViewModel: ObservableObject {
             loadSampleData()
         } else {
             NSLog("📋 Данные уже существуют - пропускаем загрузку из прайса")
-            NSLog("📊 Категорий процедур: \(procedureCategories.count)")
+            NSLog("📊 Категорий услуг: \(procedureCategories.count)")
             NSLog("📦 Препаратов на складе: \(stockItems.count)")
         }
         
@@ -76,8 +76,14 @@ class AdminViewModel: ObservableObject {
     }
     
     func loadDataIfNeeded() {
-        // Загружаем данные только если они еще не загружены
-        guard zones.isEmpty && procedureCategories.isEmpty else { return }
+        // Загружаем данные если хотя бы один из разделов пустой
+        let needsLoad = zones.isEmpty
+            || procedureCategories.isEmpty
+            || stockItems.isEmpty
+            || stockTransactions.isEmpty
+            || clientDrugBalances.isEmpty
+            || clientBalanceTransactions.isEmpty
+        guard needsLoad else { return }
         loadAllData()
     }
     
@@ -165,13 +171,13 @@ class AdminViewModel: ObservableObject {
                 }
             }
             
-            // 2. Восстанавливаем категории процедур
+            // 2. Восстанавливаем категории услуг
             if let categoriesString = backupDict["procedureCategories"] as? String,
                let categoriesData = Data(base64Encoded: categoriesString) {
                 if let restoredCategories = try? JSONDecoder().decode([ProcedureCategory].self, from: categoriesData) {
                     procedureCategories = restoredCategories
                     saveProcedureCategories()
-                    print("✅ Відновлено категорії процедур: \(procedureCategories.count) шт.")
+                    print("✅ Відновлено категорії услуг: \(procedureCategories.count) шт.")
                     restoredCount += 1
                 }
             } else if let categoriesData = backupDict["procedureCategories"] as? Data {
@@ -179,7 +185,7 @@ class AdminViewModel: ObservableObject {
                 if let restoredCategories = try? JSONDecoder().decode([ProcedureCategory].self, from: categoriesData) {
                     procedureCategories = restoredCategories
                     saveProcedureCategories()
-                    print("✅ Відновлено категорії процедур: \(procedureCategories.count) шт.")
+                    print("✅ Відновлено категорії услуг: \(procedureCategories.count) шт.")
                     restoredCount += 1
                 }
             }
@@ -314,7 +320,7 @@ class AdminViewModel: ObservableObject {
         
         if let categoriesData = try? JSONEncoder().encode(procedureCategories) {
             backupData["procedureCategories"] = categoriesData.base64EncodedString()
-            print("📅 Автоматична резервна копія: категорії процедур (\(procedureCategories.count) шт.)")
+            print("📅 Автоматична резервна копія: категорії услуг (\(procedureCategories.count) шт.)")
         }
         
         if let clientsData = UserDefaults.standard.data(forKey: "clients_key") {
@@ -392,10 +398,10 @@ class AdminViewModel: ObservableObject {
             print("💾 Кабінети добавлены в резервную копию: \(zones.count) шт.")
         }
         
-        // 2. Сохраняем категории процедур
+        // 2. Сохраняем категории услуг
         if let categoriesData = try? JSONEncoder().encode(procedureCategories) {
             backupData["procedureCategories"] = categoriesData.base64EncodedString()
-            print("💾 Категорії процедур добавлены в резервную копию: \(procedureCategories.count) шт.")
+            print("💾 Категорії услуг добавлены в резервную копию: \(procedureCategories.count) шт.")
         }
         
         // 3. Сохраняем клиентов
@@ -441,7 +447,7 @@ class AdminViewModel: ObservableObject {
     
     // MARK: - General Save Method for Stock Data
     func saveData() {
-        // Сохраняем все данные склада и процедур
+        // Сохраняем все данные склада и услуг
         saveProcedureCategories()
         DataService.shared.saveStockItems(stockItems)
         DataService.shared.saveStockTransactions(stockTransactions)
@@ -458,10 +464,10 @@ class AdminViewModel: ObservableObject {
         saveProcedureCategories()
         print("💾 Категория сохранена в локальное хранилище")
         
-        print("✅ Категория процедур сохранена локально: \(category.name)")
+        print("✅ Категория услуг сохранена локально: \(category.name)")
         
         // Простое логирование вместо отсутствующего showSuccess
-        print("🎉 Категория процедур \(category.name) успешно сохранена")
+        print("🎉 Категория услуг \(category.name) успешно сохранена")
     }
     
     func updateProcedureCategory(_ category: ProcedureCategory) {
@@ -547,7 +553,7 @@ class AdminViewModel: ObservableObject {
         print("✅ Поступление обработано успешно")
     }
     
-    // Списание препарата (при процедуре)
+    // Списание препарата (при услуге)
     func consumeStock(stockItemId: UUID, quantity: Int, reason: String, clientId: UUID? = nil, visitId: UUID? = nil) {
         guard let index = stockItems.firstIndex(where: { $0.id == stockItemId }) else { return }
         
@@ -622,7 +628,7 @@ class AdminViewModel: ObservableObject {
         return stockItems.filter { $0.isExpired && $0.isActive }
     }
     
-    // Автоматическое списание препарата при процедуре
+    // Автоматическое списание препарата при услуге
     func autoConsumeForProcedure(preparation: ZonePreparation, unitsUsed: Int, clientId: UUID, visitId: UUID) {
         // 🔧 ВРЕМЕННО ОТКЛЮЧЕНО до реализации новой архитектуры
         print("⚠️ Автоматическое списание временно отключено")
@@ -635,7 +641,7 @@ class AdminViewModel: ObservableObject {
         }
         
         // Списываем препарат
-        let reason = "Процедура: \(preparation.name)"
+        let reason = "Услуга: \(preparation.name)"
         consumeStock(
             stockItemId: stockItem.id,
             quantity: unitsUsed,
@@ -678,7 +684,7 @@ class AdminViewModel: ObservableObject {
         */
     }
     
-    // MARK: - Импорт препаратов из процедур
+    // MARK: - Импорт препаратов из услуг
     
     @MainActor
     func importPreparationsFromProcedures() {
@@ -686,7 +692,7 @@ class AdminViewModel: ObservableObject {
         print("⚠️ Импорт препаратов временно отключен")
         
         /*
-        NSLog("🔄 Импорт препаратов из процедур...")
+        NSLog("🔄 Импорт препаратов из услуг...")
         
         // Собираем все препараты из всех категорий и зон
         var allPreparations: [ZonePreparation] = []
@@ -697,7 +703,7 @@ class AdminViewModel: ObservableObject {
             }
         }
         
-        NSLog("📋 Найдено препаратов в процедурах: \(allPreparations.count)")
+        NSLog("📋 Найдено препаратов в услугах: \(allPreparations.count)")
         
         // Создаем уникальные препараты по названию
         var uniquePreparations: [String: ZonePreparation] = [:]
@@ -896,7 +902,7 @@ class AdminViewModel: ObservableObject {
     private func loadSampleData() {
         NSLog("📊 AdminViewModel.loadSampleData() начинается")
         
-        // Загружаем процедуры из прайса
+        // Загружаем услуги из прайса
         loadProceduresFromPriceList()
         
         // Загружаем препараты на склад
@@ -905,7 +911,7 @@ class AdminViewModel: ObservableObject {
         NSLog("✅ AdminViewModel.loadSampleData() завершен")
     }
     
-    // MARK: - Загрузка процедур из прайса
+    // MARK: - Загрузка услуг из прайса
     private func loadProceduresFromPriceList() {
         var categories: [ProcedureCategory] = []
         
@@ -1060,7 +1066,7 @@ class AdminViewModel: ObservableObject {
                 ZonePreparation(stockItemId: UUID(), displayName: "Консультація з приводу лікування акне повторна", volume: "", procedurePrice: 400)
             ], baseDuration: 30)
         ]
-        categories.append(ProcedureCategory(name: "Консультації", description: "Косметологічні консультації (підбір домашнього догляду та процедур)", zones: consultationZones, usesUnits: false))
+        categories.append(ProcedureCategory(name: "Консультації", description: "Косметологічні консультації (підбір домашнього догляду та услуг)", zones: consultationZones, usesUnits: false))
         
         // 8. ДОГЛЯДОВІ ПРОЦЕДУРИ  
         let facialCareZones = [
@@ -1077,7 +1083,7 @@ class AdminViewModel: ObservableObject {
                 ZonePreparation(stockItemId: UUID(), displayName: "Монодозні догляди CASMARA", volume: "", procedurePrice: 2000)
             ], baseDuration: 120)
         ]
-        categories.append(ProcedureCategory(name: "Доглядові процедури", description: "Професійний догляд за шкірою", zones: facialCareZones, usesUnits: false))
+        categories.append(ProcedureCategory(name: "Доглядові услуги", description: "Професійний догляд за шкірою", zones: facialCareZones, usesUnits: false))
         
         // 9. ЛІПОЛІТИКИ
         let lipolyticsZones = [
@@ -1114,7 +1120,7 @@ class AdminViewModel: ObservableObject {
         self.procedureCategories = categories
         saveProcedureCategories()
         
-        NSLog("✅ Загружено \(categories.count) категорий процедур из прайса")
+        NSLog("✅ Загружено \(categories.count) категорий услуг из прайса")
     }
     
     // MARK: - Загрузка препаратов на склад
@@ -1239,9 +1245,9 @@ class AdminViewModel: ObservableObject {
         NSLog("✅ Данные из прайса загружены")
     }
     
-    // MARK: - Связь препаратов с процедурами
+    // MARK: - Связь препаратов с услугами
     
-    /// Связывает препарат с выбранными категориями процедур
+    /// Связывает препарат с выбранными категориями услуг
     @MainActor
     func linkStockItemToProcedures(_ stockItemId: UUID, _ categoryIds: Set<UUID>) {
         NSLog("🔗 AdminViewModel.linkStockItemToProcedures() начинается")

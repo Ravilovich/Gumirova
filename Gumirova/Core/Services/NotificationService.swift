@@ -2,7 +2,7 @@ import Foundation
 import UserNotifications
 import UIKit
 
-// MARK: - Notification Models
+//  Notification Models
 enum NotificationType: String, CaseIterable, Codable {
     case appointmentReminder = "appointment_reminder"
     case stockAlert = "stock_alert"
@@ -56,7 +56,7 @@ struct AppNotification: Identifiable, Codable {
     }
 }
 
-// MARK: - Notification Service
+//  Notification Service
 @MainActor
 class NotificationService: ObservableObject {
     static let shared = NotificationService()
@@ -77,7 +77,7 @@ class NotificationService: ObservableObject {
         await loadPendingNotifications()
     }
     
-    // MARK: - Permission Management
+    //  Permission Management
     func requestNotificationPermissions() async -> Bool {
         do {
             let granted = try await center.requestAuthorization(options: [.alert, .badge, .sound, .provisional])
@@ -100,7 +100,7 @@ class NotificationService: ObservableObject {
                                 settings.authorizationStatus == .provisional
     }
     
-    // MARK: - Local Notifications
+    //  Local Notifications
     func scheduleNotification(_ notification: AppNotification) async {
         guard isNotificationsEnabled else {
             print("Уведомления отключены")
@@ -148,7 +148,7 @@ class NotificationService: ObservableObject {
         print("Все уведомления отменены")
     }
     
-    // MARK: - Appointment Reminders
+    //  Appointment Reminders
     func scheduleAppointmentReminder(
         clientName: String,
         procedureName: String,
@@ -179,7 +179,7 @@ class NotificationService: ObservableObject {
         await scheduleNotification(notification)
     }
     
-    // MARK: - Stock Alerts
+    // Stock Alerts
     func scheduleStockAlert(productName: String, currentStock: Int, minStock: Int) async {
         guard currentStock <= minStock else { return }
         
@@ -199,7 +199,7 @@ class NotificationService: ObservableObject {
         await scheduleNotification(notification)
     }
     
-    // MARK: - Client Birthday Reminders
+    //  Client Birthday Reminders
     func scheduleClientBirthdayReminder(clientName: String, birthdayDate: Date) async {
         let calendar = Calendar.current
         
@@ -227,7 +227,7 @@ class NotificationService: ObservableObject {
         await scheduleNotification(notification)
     }
     
-    // MARK: - Daily Reports
+    //  Daily Reports
     func scheduleDailyReport(hour: Int = 20, minute: Int = 0) async {
         var dateComponents = DateComponents()
         dateComponents.hour = hour
@@ -245,7 +245,7 @@ class NotificationService: ObservableObject {
         await scheduleNotification(notification)
     }
     
-    // MARK: - Data Management
+    //  Data Management
     private func loadPendingNotifications() async {
         let requests = await center.pendingNotificationRequests()
         
@@ -261,7 +261,7 @@ class NotificationService: ObservableObject {
         return requests.count
     }
     
-    // MARK: - Remote Notifications
+    //  Remote Notifications
     func handleRemoteNotification(_ userInfo: [AnyHashable: Any]) {
         print("Получено удаленное уведомление: \(userInfo)")
         
@@ -287,7 +287,7 @@ class NotificationService: ObservableObject {
     }
 }
 
-// MARK: - Notification Names
+//  Notification Names
 extension Notification.Name {
     static let refreshAppointments = Notification.Name("refreshAppointments")
     static let refreshStock = Notification.Name("refreshStock")
@@ -319,7 +319,7 @@ extension Notification.Name {
     static let syncError = Notification.Name("syncError")
 }
 
-// MARK: - Convenience Extensions
+//  Convenience Extensions
 extension Calendar {
     func nextDate(after date: Date, matching components: DateComponents, matchingPolicy: MatchingPolicy) -> Date? {
         return self.nextDate(after: date, matching: components, matchingPolicy: matchingPolicy, repeatedTimePolicy: .first, direction: .forward)

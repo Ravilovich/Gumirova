@@ -2,13 +2,13 @@
 //  LoadingStateService.swift
 //  Gumirova
 //
-//  Created by Ренат Гумиров on 01.07.2025.
+//  
 //
 
 import SwiftUI
 import Combine
 
-// MARK: - Loading State Types
+//  Loading State Types
 enum LoadingStateType: String, CaseIterable {
     case idle = "idle"
     case loading = "loading"
@@ -51,7 +51,7 @@ enum LoadingStateType: String, CaseIterable {
     }
 }
 
-// MARK: - Loading State Model
+//  Loading State Model
 struct ServiceLoadingState {
     let type: LoadingStateType
     let message: String?
@@ -97,7 +97,7 @@ struct ServiceLoadingState {
     }
 }
 
-// MARK: - Loading State Service
+//  Loading State Service
 @MainActor
 class LoadingStateService: ObservableObject {
     static let shared = LoadingStateService()
@@ -114,7 +114,7 @@ class LoadingStateService: ObservableObject {
         setupStateMonitoring()
     }
     
-    // MARK: - State Management
+    //  State Management
     private func setupStateMonitoring() {
         $currentState
             .sink { [weak self] state in
@@ -161,7 +161,7 @@ class LoadingStateService: ObservableObject {
         setState(.idle)
     }
     
-    // MARK: - Async Operations
+    //  Async Operations
     func withLoading<T>(_ message: String? = nil, operation: @escaping () async throws -> T) async -> T? {
         setLoading(message)
         
@@ -188,7 +188,7 @@ class LoadingStateService: ObservableObject {
         }
     }
     
-    // MARK: - State Retrieval
+    //  State Retrieval
     func getState(for key: String) -> ServiceLoadingState? {
         return loadingStates[key]
     }
@@ -203,10 +203,10 @@ class LoadingStateService: ObservableObject {
     }
 }
 
-// MARK: - Loading State View Components
+// Loading State View Components
 // Удалено - теперь используются отдельные файлы LoadingStateView.swift и EmptyStateView.swift
 
-// MARK: - Loading State Modifiers
+// Loading State Modifiers
 struct LoadingStateModifier: ViewModifier {
     @ObservedObject var loadingService: LoadingStateService
     let onRetry: (() -> Void)?
@@ -240,7 +240,7 @@ struct LoadingStateModifier: ViewModifier {
     }
 }
 
-// MARK: - View Extensions
+//  View Extensions
 extension View {
     func loadingState(
         service: LoadingStateService = .shared,
@@ -278,7 +278,7 @@ extension View {
     }
 }
 
-// MARK: - Loading State Publishers
+//  Loading State Publishers
 extension LoadingStateService {
     
     func loadingPublisher<T>(_ operation: @escaping () async throws -> T) -> AnyPublisher<T, Error> {
@@ -330,10 +330,10 @@ extension LoadingStateService {
     }
 }
 
-// MARK: - Loading State Helpers
+//  Loading State Helpers
 extension LoadingStateService {
     
-    // MARK: - Batch Operations
+    //  Batch Operations
     func withBatchLoading<T>(
         items: [T],
         message: String? = nil,
@@ -356,7 +356,7 @@ extension LoadingStateService {
         setSuccess("Обработка завершена")
     }
     
-    // MARK: - Timeout Handling
+    //  Timeout Handling
     func withTimeout<T>(
         _ timeout: TimeInterval,
         message: String? = nil,

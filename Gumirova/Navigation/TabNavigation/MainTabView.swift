@@ -1,15 +1,15 @@
 //
 //  MainTabView.swift
-//  Gumirova
+//  
 //
-//  Created by Ренат Гумиров on 24.06.2025.
+//  
 //
 
 import SwiftUI
 import UIKit
 
 struct MainTabView: View {
-    @State private var selectedTab = 2 // 0: Аналитика, 1: Клиенты, 2: Записи (по умолчанию), 3: Препараты, 4: More (Косметика + Налаштування)
+    @State private var selectedTab = 2 // 0: Аналітика, 1: Клієнти, 2: Записи, 3: Косметика, 4: Профіль
     @EnvironmentObject var clientsViewModel: ClientsViewModel
     @EnvironmentObject var adminViewModel: AdminViewModel
     @StateObject private var appointmentsViewModel = AppointmentsViewModel()
@@ -32,12 +32,12 @@ struct MainTabView: View {
                     .environmentObject(adminViewModel)
                     .environmentObject(clientsViewModel)
             case 3:
-                ProcedureInventoryView()
-                    .environmentObject(adminViewModel)
-            case 4:
-                MoreView()
+                StockView()
                     .environmentObject(adminViewModel)
                     .environmentObject(clientsViewModel)
+            case 4:
+                ProfileView()
+                    .environmentObject(adminViewModel)
             default:
                 AppointmentsView()
                     .environmentObject(appointmentsViewModel)
@@ -47,265 +47,188 @@ struct MainTabView: View {
         }
         .safeAreaInset(edge: .bottom) {
             ElegantTouchBar(selectedTab: $selectedTab)
-                .padding(.horizontal, 16)
-                .padding(.top, 6)
-                .padding(.bottom, 8)
+                .padding(.horizontal, 12)
+                .padding(.vertical, 6)
         }
         .onAppear {
             // Загружаем данные только при первом запуске приложения
             adminViewModel.loadDataIfNeeded()
-            clientsViewModel.loadAllData()
+            Task { await clientsViewModel.loadAllData() }
             appointmentsViewModel.loadAppointmentsIfNeeded()
         }
-        .onChange(of: adminViewModel.shouldNavigateToSettings) { shouldNavigate in
+        .onChange(of: adminViewModel.shouldNavigateToProfile) { shouldNavigate in
             if shouldNavigate {
-                print("DEBUG: MainTabView получил флаг навигации к настройкам")
+                print("DEBUG: MainTabView получил флаг навигации к профілю")
                 withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                    selectedTab = 4 // More tab
+                    selectedTab = 4 // Профіль таб
                 }
-                // Сбрасываем флаг навигации, но оставляем флаг переключения на настройки
-                adminViewModel.shouldNavigateToSettings = false
+                adminViewModel.shouldNavigateToProfile = false
+            }
+        }
+        .onChange(of: adminViewModel.shouldSwitchToProfileTab) { shouldSwitch in
+            if shouldSwitch {
+                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
+                    selectedTab = 4
+                }
+                adminViewModel.shouldSwitchToProfileTab = false
             }
         }
     }
 }
 
-// MARK: - ElegantTouchBar Component
+// ElegantTouchBar Component
 struct ElegantTouchBar: View {
     @Binding var selectedTab: Int
-    @Namespace private var selectionNamespace
-    
     private let tabs = [
-        TabItem(icon: "chart.bar", filledIcon: "chart.bar.fill", title: "Аналітика", color: Color(red: 0.31, green: 0.67, blue: 0.99), gradient: [Color(red: 0.31, green: 0.67, blue: 0.99), Color(red: 0.46, green: 0.76, blue: 1.0)]),
-        TabItem(icon: "person.3", filledIcon: "person.3.fill", title: "Клієнти", color: Color(red: 0.26, green: 0.91, blue: 0.48), gradient: [Color(red: 0.26, green: 0.91, blue: 0.48), Color(red: 0.36, green: 0.97, blue: 0.58)]),
-        TabItem(icon: "calendar", filledIcon: "calendar.circle.fill", title: "Записи", color: Color(red: 0.98, green: 0.55, blue: 0.28), gradient: [Color(red: 0.98, green: 0.55, blue: 0.28), Color(red: 1.0, green: 0.65, blue: 0.38)]),
-        TabItem(icon: "pills", filledIcon: "pills.fill", title: "Препарати", color: Color(red: 0.72, green: 0.90, blue: 0.72), gradient: [Color(red: 0.72, green: 0.90, blue: 0.72), Color(red: 0.82, green: 1.0, blue: 0.82)]),
-        TabItem(icon: "ellipsis", filledIcon: "ellipsis.circle.fill", title: "Більше", color: Color.white.opacity(0.7), gradient: [Color.white.opacity(0.7), Color.white.opacity(0.9)])
+        TabItem(icon: "chart.bar", filledIcon: "chart.bar.fill", title: "Аналітика"),
+        TabItem(icon: "person.2", filledIcon: "person.2.fill", title: "Клієнти"),
+        TabItem(icon: "calendar", filledIcon: "calendar.badge.clock", title: "Записи"),
+        TabItem(icon: "cube.box", filledIcon: "cube.box.fill", title: "Косметика"),
+        TabItem(icon: "person.crop.circle", filledIcon: "person.crop.circle.fill", title: "Профіль")
     ]
-    
-    var body: some View {
-        ZStack {
-            // Фон: полупрозрачный блюр с тонкой градиентной обводкой
-            RoundedRectangle(cornerRadius: AppTheme.CornerRadius.xl, style: .continuous)
-                .fill(.ultraThinMaterial)
-                .overlay(
-                    RoundedRectangle(cornerRadius: AppTheme.CornerRadius.xl, style: .continuous)
-                        .stroke(
-                            LinearGradient(
-                                colors: [AppTheme.Colors.primary.opacity(0.15), Color.white.opacity(0.08)],
-                                startPoint: .topLeading,
-                                endPoint: .bottomTrailing
-                            ), lineWidth: 1
-                        )
-                )
-                .shadow(color: AppTheme.Shadow.medium, radius: 12, x: 0, y: 6)
 
-            HStack(spacing: 8) {
-                ForEach(0..<tabs.count, id: \.self) { index in
-                    ElegantTabButton(
-                        tab: tabs[index],
-                        isSelected: selectedTab == index,
-                        selectionNamespace: selectionNamespace,
-                        action: {
-                            let generator = UIImpactFeedbackGenerator(style: .soft)
-                            generator.impactOccurred()
-                            withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) {
-                                selectedTab = index
-                            }
-                        }
+    @Namespace private var highlightNamespace
+
+    var body: some View {
+        ZStack(alignment: .topLeading) {
+            basePanelBackground
+            buttonRow
+        }
+        .clipShape(RoundedRectangle(cornerRadius: AppTheme.CornerRadius.lg, style: .continuous))
+        .frame(height: 52)
+    }
+
+    private var basePanelBackground: some View {
+        RoundedRectangle(cornerRadius: AppTheme.CornerRadius.lg, style: .continuous)
+            .fill(.regularMaterial)
+            .overlay(
+                RoundedRectangle(cornerRadius: AppTheme.CornerRadius.lg, style: .continuous)
+                    .stroke(
+                        LinearGradient(
+                            colors: [Color.white.opacity(0.42), AppTheme.Colors.primary.opacity(0.08)],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        ),
+                        lineWidth: 0.8
                     )
+                    .blendMode(.plusLighter)
+            )
+            .shadow(color: AppTheme.Shadow.medium.opacity(0.38), radius: 14, x: 0, y: 0)
+            .overlay(
+                LinearGradient(
+                    colors: [Color.white.opacity(0.45), Color.white.opacity(0)],
+                    startPoint: .top,
+                    endPoint: .bottom
+                )
+                .mask(
+                    RoundedRectangle(cornerRadius: AppTheme.CornerRadius.lg, style: .continuous)
+                        .stroke(lineWidth: 1.2)
+                )
+            )
+            .background(
+                RoundedRectangle(cornerRadius: AppTheme.CornerRadius.lg, style: .continuous)
+                    .fill(Color.white.opacity(0.45))
+                    .blur(radius: 18)
+                    .mask(
+                        RoundedRectangle(cornerRadius: AppTheme.CornerRadius.lg, style: .continuous)
+                    )
+            )
+    }
+
+    private var buttonRow: some View {
+        HStack(spacing: 0) {
+            ForEach(0..<tabs.count, id: \.self) { index in
+                tabButton(for: index)
+            }
+        }
+        .padding(.horizontal, 10)
+        .padding(.vertical, 6)
+    }
+
+    private func tabButton(for index: Int) -> some View {
+        ElegantTabButton(
+            tab: tabs[index],
+            isSelected: selectedTab == index,
+            action: {
+                let generator = UIImpactFeedbackGenerator(style: .soft)
+                generator.impactOccurred()
+                withAnimation(.spring(response: 0.45, dampingFraction: 0.8)) {
+                    selectedTab = index
                 }
             }
-            .padding(.horizontal, 14)
-            .padding(.vertical, 10)
+        )
+        .padding(.horizontal, 4)
+        .background(alignment: .center) {
+            if selectedTab == index {
+                SegmentedHighlight()
+                    .matchedGeometryEffect(id: "tabHighlight", in: highlightNamespace)
+            }
         }
-        .frame(height: 86)
     }
-    
+
 
 }
 
-// MARK: - TabItem Model
+// Liquid Glass Support
+private struct SegmentedHighlight: View {
+    private var cornerRadius: CGFloat { AppTheme.CornerRadius.lg - 12 }
+    
+    var body: some View {
+        RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+            .fill(Color.white.opacity(0.86))
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .stroke(Color.white.opacity(0.55), lineWidth: 0.8)
+            )
+            .shadow(color: Color.black.opacity(0.08), radius: 10, x: 0, y: 4)
+            .overlay(
+                RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)
+                    .fill(
+                        LinearGradient(
+                            colors: [
+                                Color.white.opacity(0.7),
+                                Color.white.opacity(0.2)
+                            ],
+                            startPoint: .topLeading,
+                            endPoint: .bottomTrailing
+                        )
+                    )
+                    .blendMode(.softLight)
+            )
+    }
+}
+
+// TabItem Model
 struct TabItem {
     let icon: String
     let filledIcon: String
     let title: String
-    let color: Color
-    let gradient: [Color]
 }
 
-// MARK: - ElegantTabButton Component
+// ElegantTabButton Component
 struct ElegantTabButton: View {
     let tab: TabItem
     let isSelected: Bool
-    var selectionNamespace: Namespace.ID
     let action: () -> Void
-    @State private var isPressed = false
     
     var body: some View {
         Button(action: action) {
             VStack(spacing: 2) {
-                ZStack(alignment: .bottom) {
-                    if isSelected {
-                        Circle()
-                            .fill(tab.color)
-                            .frame(width: 36, height: 36)
-                            .shadow(color: tab.color.opacity(0.35), radius: 10, x: 0, y: 6)
-                            .matchedGeometryEffect(id: "bg", in: selectionNamespace)
-                    }
-
-                    Image(systemName: isSelected ? tab.filledIcon : tab.icon)
-                        .font(.system(size: 22, weight: .semibold))
-                        .foregroundColor(isSelected ? .white : AppTheme.Colors.primaryText.opacity(0.85))
-                        .scaleEffect(isSelected ? 1.06 : 1.0)
-                        .animation(.spring(response: 0.3, dampingFraction: 0.7), value: isSelected)
-                }
-                .frame(width: 48, height: 40)
-
-                // Подпись под активной иконкой
-                if isSelected {
-                    Text(tab.title)
-                        .font(AppTheme.Typography.tabTitle)
-                        .foregroundColor(AppTheme.Colors.primaryText)
-                        .transition(.opacity.combined(with: .move(edge: .top)))
-                        .animation(.easeInOut(duration: 0.2), value: isSelected)
-                } else {
-                    // Плейсхолдер для выравнивания высот
-                    Color.clear.frame(height: 14)
-                }
-
-                // Floating notch индикатор
-                ZStack {
-                    if isSelected {
-                        Capsule(style: .continuous)
-                            .fill(tab.color)
-                            .frame(width: 18, height: 5)
-                            .shadow(color: tab.color.opacity(0.25), radius: 6, x: 0, y: 3)
-                            .transition(.scale.combined(with: .opacity))
-                            .animation(.spring(response: 0.35, dampingFraction: 0.8), value: isSelected)
-                    } else {
-                        Color.clear.frame(width: 18, height: 5)
-                    }
-                }
-                .frame(height: 8)
+                Spacer(minLength: 0)
+                Image(systemName: isSelected ? tab.filledIcon : tab.icon)
+                    .symbolRenderingMode(.monochrome)
+                    .font(.system(size: 16, weight: .semibold))
+                    .foregroundColor(isSelected ? AppTheme.Colors.primary : AppTheme.Colors.primaryText.opacity(0.7))
+                Text(tab.title)
+                    .font(AppTheme.Typography.tabTitle)
+                    .foregroundColor(isSelected ? AppTheme.Colors.primary : AppTheme.Colors.secondaryText)
+                Spacer(minLength: 0)
             }
-            .frame(width: 64, height: 64)
+            .padding(.vertical, 8)
+            .frame(maxWidth: .infinity)
             .contentShape(Rectangle())
-            .scaleEffect(isPressed ? 0.95 : 1.0)
-            .animation(.easeInOut(duration: 0.12), value: isPressed)
         }
         .buttonStyle(PlainButtonStyle())
-        .onLongPressGesture(minimumDuration: 0, maximumDistance: .infinity, pressing: { pressing in
-            withAnimation(.easeInOut(duration: 0.1)) {
-                isPressed = pressing
-            }
-        }, perform: {})
-    }
-}
-
-// MARK: - MoreView Component
-struct MoreView: View {
-    @EnvironmentObject var adminViewModel: AdminViewModel
-    @EnvironmentObject var clientsViewModel: ClientsViewModel
-    @State private var selectedMoreTab: MoreTab = .stock
-    
-    enum MoreTab: String, CaseIterable {
-        case stock = "Косметика"
-        case profile = "Профіль"
-        case settings = "Налаштування"
-        
-        var icon: String {
-            switch self {
-            case .stock: return "cube.box"
-            case .profile: return "person.circle"
-            case .settings: return "gear"
-            }
-        }
-        
-        var filledIcon: String {
-            switch self {
-            case .stock: return "cube.box.fill"
-            case .profile: return "person.circle.fill"
-            case .settings: return "gear.circle.fill"
-            }
-        }
-        
-        var color: Color {
-            switch self {
-            case .stock: return .blue
-            case .profile: return .blue
-            case .settings: return .gray
-            }
-        }
-    }
-    
-    var body: some View {
-        NavigationView {
-            VStack(spacing: 0) {
-                // Верхний переключатель
-                HStack(spacing: 0) {
-                    ForEach(MoreTab.allCases, id: \.self) { tab in
-                        Button(action: {
-                            withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                                selectedMoreTab = tab
-                            }
-                        }) {
-                            VStack(spacing: 8) {
-                                Image(systemName: selectedMoreTab == tab ? tab.filledIcon : tab.icon)
-                                    .font(.system(size: selectedMoreTab == tab ? 24 : 20))
-                                    .foregroundColor(selectedMoreTab == tab ? tab.color : .gray)
-                                    .scaleEffect(selectedMoreTab == tab ? 1.1 : 1.0)
-                                    .animation(.spring(response: 0.3, dampingFraction: 0.7), value: selectedMoreTab)
-                                
-                                Text(tab.rawValue)
-                                    .font(.system(size: selectedMoreTab == tab ? 16 : 14, weight: selectedMoreTab == tab ? .semibold : .regular))
-                                    .foregroundColor(selectedMoreTab == tab ? tab.color : .gray)
-                                    .animation(.easeInOut(duration: 0.2), value: selectedMoreTab)
-                            }
-                            .frame(maxWidth: .infinity)
-                            .padding(.vertical, 16)
-                            .background(
-                                RoundedRectangle(cornerRadius: 12)
-                                    .fill(selectedMoreTab == tab ? tab.color.opacity(0.1) : Color.clear)
-                                    .animation(.spring(response: 0.3, dampingFraction: 0.7), value: selectedMoreTab)
-                            )
-                        }
-                    }
-                }
-                .padding(.horizontal)
-                .padding(.top)
-                
-                // Контент
-                Group {
-                    switch selectedMoreTab {
-                    case .stock:
-                        StockView()
-                            .environmentObject(adminViewModel)
-                            .environmentObject(clientsViewModel)
-                    case .profile:
-                        ProfileView()
-                    case .settings:
-                        SettingsView()
-                            .environmentObject(adminViewModel)
-                    }
-                }
-                .frame(maxWidth: .infinity, maxHeight: .infinity)
-            }
-            .navigationBarTitleDisplayMode(.inline)
-        }
-        .onAppear {
-            print("DEBUG: MoreView загружен")
-        }
-        .onChange(of: adminViewModel.shouldSwitchToSettingsTab) { shouldSwitch in
-            if shouldSwitch {
-                print("DEBUG: MoreView получил флаг переключения на настройки")
-                withAnimation(.spring(response: 0.3, dampingFraction: 0.7)) {
-                    selectedMoreTab = .settings
-                }
-                // Сбрасываем флаг
-                adminViewModel.shouldSwitchToSettingsTab = false
-            }
-        }
     }
 }
 

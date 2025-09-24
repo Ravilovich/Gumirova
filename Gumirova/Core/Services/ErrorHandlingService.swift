@@ -2,7 +2,7 @@ import Foundation
 import SwiftUI
 import Combine
 
-// MARK: - Error Types
+//  Error Types
 enum AppErrorType: String, CaseIterable {
     case network = "network"
     case validation = "validation"
@@ -49,10 +49,10 @@ enum AppErrorType: String, CaseIterable {
     }
 }
 
-// MARK: - Error Model
+//  Error Model
 // Используем AppError из BaseViewModel
 
-// MARK: - Error Handling Service
+// Error Handling Service
 @MainActor
 class ErrorHandlingService: ObservableObject {
     static let shared = ErrorHandlingService()
@@ -67,7 +67,7 @@ class ErrorHandlingService: ObservableObject {
         setupErrorMonitoring()
     }
     
-    // MARK: - Error Handling
+    //  Error Handling
     func handleError(_ error: AppError) {
         // Логируем ошибку безопасно
         securityLogger.logError(error)
@@ -108,13 +108,13 @@ class ErrorHandlingService: ObservableObject {
         errorHistory.removeAll()
     }
     
-    // MARK: - Error Recovery
+    //  Error Recovery
     func retryLastOperation() {
         // Логика повторной попытки
         print("🔄 Повторная попытка последней операции")
     }
     
-    // MARK: - Error Analysis
+    //  Error Analysis
     func getErrorStatistics() -> ErrorStatistics {
         let totalErrors = errorHistory.count
         let networkErrors = errorHistory.filter { 
@@ -139,7 +139,7 @@ class ErrorHandlingService: ObservableObject {
         )
     }
     
-    // MARK: - Private Methods
+    //  Private Methods
     private func setupErrorMonitoring() {
         // Мониторинг критических ошибок
         NotificationCenter.default.publisher(for: .dataServiceError)
@@ -179,11 +179,11 @@ class ErrorHandlingService: ObservableObject {
         return "Context: \(dateFormatter.string(from: Date()))"
     }
     
-    // MARK: - Combine
+    //  Combine
     private var cancellables = Set<AnyCancellable>()
 }
 
-// MARK: - Supporting Types
+//  Supporting Types
 struct ErrorLogEntry: Identifiable {
     let id = UUID()
     let error: AppError
@@ -219,19 +219,26 @@ struct ErrorStatistics {
     }
 }
 
-// MARK: - Notification Names
+//  Notification Names
 extension Notification.Name {
     static let errorOccurred = Notification.Name("errorOccurred")
     static let criticalErrorOccurred = Notification.Name("criticalErrorOccurred")
 }
 
-// MARK: - Error View Modifier
+//  Error View Modifier
 struct ErrorAlert: ViewModifier {
     @ObservedObject var errorService: ErrorHandlingService
     
     func body(content: Content) -> some View {
         content
-            .alert("Ошибка", isPresented: .constant(errorService.currentError != nil)) {
+            .alert("Ошибка", isPresented: Binding(
+                get: { errorService.currentError != nil },
+                set: { isPresented in
+                    if !isPresented {
+                        errorService.clearCurrentError()
+                    }
+                }
+            )) {
                 Button("OK") {
                     errorService.clearCurrentError()
                 }
@@ -246,7 +253,7 @@ struct ErrorAlert: ViewModifier {
     }
 }
 
-// MARK: - View Extension
+//  View Extension
 extension View {
     func errorAlert() -> some View {
         modifier(ErrorAlert(errorService: ErrorHandlingService.shared))

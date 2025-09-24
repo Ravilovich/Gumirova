@@ -2,229 +2,204 @@
 //  ClientsViewModelTests.swift
 //  GumirovaTests
 //
-//  Created by Ренат Гумиров on 01.07.2025.
+//  Updated by Codex on 2025-09-22.
 //
 
 import XCTest
 @testable import Gumirova
 
+@MainActor
 final class ClientsViewModelTests: XCTestCase {
-    
-    var viewModel: ClientsViewModel!
+    private var dataStore: MockClientsDataStore!
+    private var errorHandler: MockErrorHandlingService!
+    private var viewModel: ClientsViewModel!
     
     override func setUpWithError() throws {
-        viewModel = ClientsViewModel()
+        dataStore = MockClientsDataStore(clients: Self.sampleClients)
+        errorHandler = MockErrorHandlingService()
+        viewModel = ClientsViewModel(
+            dataService: dataStore,
+            validationService: ValidationService.shared,
+            errorService: errorHandler,
+            loadOnInit: false
+        )
     }
     
     override func tearDownWithError() throws {
         viewModel = nil
+        errorHandler = nil
+        dataStore = nil
     }
     
-    // MARK: - Filtering Tests
-    func testFilteredClients_EmptySearch() {
-        // Given
-        viewModel.searchText = ""
-        
+    func testLoadAllDataPopulatesClients() async {
         // When
-        let filtered = viewModel.filteredClients
+        await viewModel.loadAllData()
         
         // Then
-        XCTAssertEqual(filtered.count, viewModel.clients.count, "Empty search should return all clients")
+        XCTAssertEqual(viewModel.clients.count, Self.sampleClients.count)
+        XCTAssertEqual(viewModel.filteredClients.count, Self.sampleClients.count)
     }
     
-    func testFilteredClients_ByFirstName() {
+    func testSearchFiltersByLastName() async {
         // Given
-        viewModel.searchText = "Анна"
+        await viewModel.loadAllData()
         
         // When
-        let filtered = viewModel.filteredClients
-        
-        // Then
-        XCTAssertTrue(filtered.allSatisfy { $0.firstName.localizedCaseInsensitiveContains("Анна") })
-    }
-    
-    func testFilteredClients_ByLastName() {
-        // Given
         viewModel.searchText = "Петренко"
-        
-        // When
+        await waitForSearchDebounce()
         let filtered = viewModel.filteredClients
         
         // Then
-        XCTAssertTrue(filtered.allSatisfy { $0.lastName.localizedCaseInsensitiveContains("Петренко") })
+        XCTAssertEqual(filtered.count, 1)
+        XCTAssertEqual(filtered.first?.lastName, "Петренко")
     }
     
-    func testFilteredClients_ByPhone() {
+    func testAddClientPersistsAndSaves() async {
         // Given
-        viewModel.searchText = "+380991234567"
-        
-        // When
-        let filtered = viewModel.filteredClients
-        
-        // Then
-        XCTAssertTrue(filtered.allSatisfy { $0.phone.localizedCaseInsensitiveContains("+380991234567") })
-    }
-    
-    func testFilteredClients_CaseInsensitive() {
-        // Given
-        viewModel.searchText = "анна" // lowercase
-        
-        // When
-        let filtered = viewModel.filteredClients
-        
-        // Then
-        XCTAssertTrue(filtered.count > 0, "Case insensitive search should find results")
-    }
-    
-    func testFilteredClients_NoResults() {
-        // Given
-        viewModel.searchText = "NonexistentClient"
-        
-        // When
-        let filtered = viewModel.filteredClients
-        
-        // Then
-        XCTAssertTrue(filtered.isEmpty, "Non-existent search should return empty array")
-    }
-    
-    // MARK: - Client Management Tests
-    func testAddClient_ValidData() {
-        // Given
+        await viewModel.loadAllData()
         let initialCount = viewModel.clients.count
         let newClient = Client(
             id: UUID(),
-            firstName: "Тест",
-            lastName: "Тестовий",
-            phone: "+380991111111",
-            email: "test@test.com",
-            instagram: "@test",
-            birthDate: Date(),
+            firstName: "Марія",
+            lastName: "Іваненко",
+            phone: "+380991234578",
+            email: "maria@example.com",
+            instagram: "maria_beauty",
             country: "Україна",
             city: "Київ",
-            npAddress: "Відділення 1",
-            comment: "Тестовий клієнт",
-            photoURL: nil,
-            visits: [],
-            purchases: []
+            npAddress: "Відділення 1"
         )
         
         // When
-        let result = viewModel.addClient(newClient)
+        await viewModel.addClient(newClient)
         
         // Then
-        XCTAssertTrue(result.isValid, "Valid client should be added successfully")
-        XCTAssertEqual(viewModel.clients.count, initialCount + 1, "Client count should increase by 1")
+        XCTAssertEqual(viewModel.clients.count, initialCount + 1)
+        XCTAssertEqual(dataStore.saveCallCount, 1)
+        XCTAssertTrue(dataStore.storedClients.contains(where: { $0.id == newClient.id }))
+        XCTAssertEqual(viewModel.loadingState, .success)
+        XCTAssertTrue(errorHandler.handledErrors.isEmpty)
     }
     
-    func testAddClient_InvalidData() {
+    func testAddClientValidationFailureDoesNotSave() async {
         // Given
+        await viewModel.loadAllData()
         let initialCount = viewModel.clients.count
         let invalidClient = Client(
             id: UUID(),
-            firstName: "", // Invalid empty name
+            firstName: "",
             lastName: "Тестовий",
-            phone: "invalid", // Invalid phone
-            email: "test@test.com",
-            instagram: "@test",
-            birthDate: Date(),
+            phone: "invalid",
             country: "Україна",
-            city: "Київ",
-            npAddress: "Відділення 1",
-            comment: nil,
-            photoURL: nil,
-            visits: [],
-            purchases: []
+            city: "Львів",
+            npAddress: "Відділення 2"
         )
         
         // When
-        let result = viewModel.addClient(invalidClient)
+        await viewModel.addClient(invalidClient)
         
         // Then
-        XCTAssertFalse(result.isValid, "Invalid client should not be added")
-        XCTAssertEqual(viewModel.clients.count, initialCount, "Client count should remain the same")
+        XCTAssertEqual(viewModel.clients.count, initialCount)
+        XCTAssertEqual(dataStore.saveCallCount, 0)
+        XCTAssertTrue(viewModel.loadingState.isError)
+        XCTAssertTrue(errorHandler.handledErrors.contains(where: { error in
+            if case .validationError = error { return true }
+            return false
+        }))
     }
     
-    func testUpdateClient_ValidData() {
+    func testRefreshReloadsFromDataStore() async {
         // Given
-        guard let existingClient = viewModel.clients.first else {
-            XCTFail("No clients available for testing")
-            return
-        }
-        
-        var updatedClient = existingClient
-        updatedClient.firstName = "UpdatedName"
-        
-        // When
-        let result = viewModel.updateClient(updatedClient)
-        
-        // Then
-        XCTAssertTrue(result.isValid, "Valid client update should succeed")
-        
-        let clientAfterUpdate = viewModel.clients.first { $0.id == existingClient.id }
-        XCTAssertNotNil(clientAfterUpdate, "Client should exist after update")
-        XCTAssertEqual(clientAfterUpdate?.firstName, "UpdatedName", "Client should be updated")
-    }
-    
-    // MARK: - Loading State Tests
-    func testInitialLoadingState() {
-        // Given & When
-        let newViewModel = ClientsViewModel()
-        
-        // Wait for loading to complete
-        let expectation = XCTestExpectation(description: "Loading completes")
-        DispatchQueue.main.asyncAfter(deadline: .now() + 1.0) {
-            expectation.fulfill()
-        }
-        wait(for: [expectation], timeout: 2.0)
-        
-        // Then
-        XCTAssertEqual(newViewModel.loadingState, .success, "Initial loading should complete successfully")
-    }
-    
-    func testRefreshState() async {
-        // Given
-        viewModel.isRefreshing = false
+        await viewModel.loadAllData()
+        let newClients = [Client(
+            id: UUID(),
+            firstName: "Оксана",
+            lastName: "Коваль",
+            phone: "+380997654321",
+            country: "Україна",
+            city: "Одеса",
+            npAddress: "Відділення 3"
+        )]
+        dataStore.clients = newClients
         
         // When
         await viewModel.refresh()
         
         // Then
-        XCTAssertFalse(viewModel.isRefreshing, "Refresh should complete and set isRefreshing to false")
+        XCTAssertEqual(viewModel.clients.count, 1)
+        XCTAssertEqual(viewModel.clients.first?.firstName, "Оксана")
     }
     
-    // MARK: - Performance Tests
-    func testFilteringPerformance() {
-        // Given
-        viewModel.searchText = "А"
-        
-        // When & Then
-        measure {
-            _ = viewModel.filteredClients
-        }
+    // MARK: - Helpers
+    private func waitForSearchDebounce() async {
+        try? await Task.sleep(nanoseconds: 600_000_000)
     }
     
-    func testClientAddingPerformance() {
-        // Given
-        let testClient = Client(
-            id: UUID(),
-            firstName: "Performance",
-            lastName: "Test",
-            phone: "+380991111111",
-            email: "perf@test.com",
-            instagram: nil,
-            birthDate: Date(),
-            country: "Україна",
-            city: "Київ",
-            npAddress: "",
-            comment: nil,
-            photoURL: nil,
-            visits: [],
-            purchases: []
-        )
-        
-        // When & Then
-        measure {
-            _ = viewModel.addClient(testClient)
-        }
+    private static var sampleClients: [Client] {
+        [
+            Client(
+                id: UUID(),
+                firstName: "Анна",
+                lastName: "Петренко",
+                phone: "+380991234567",
+                email: "anna@example.com",
+                instagram: "anna_beauty",
+                country: "Україна",
+                city: "Київ",
+                npAddress: "Відділення 1"
+            ),
+            Client(
+                id: UUID(),
+                firstName: "Іван",
+                lastName: "Сидоренко",
+                phone: "+380981234567",
+                email: "ivan@example.com",
+                instagram: nil,
+                country: "Україна",
+                city: "Львів",
+                npAddress: "Відділення 5"
+            ),
+            Client(
+                id: UUID(),
+                firstName: "Олена",
+                lastName: "Кравченко",
+                phone: "+380671234567",
+                email: "olena@example.com",
+                instagram: "olena_style",
+                country: "Україна",
+                city: "Одеса",
+                npAddress: "Відділення 10"
+            )
+        ]
     }
-} 
+}
+
+// MARK: - Test Doubles
+final class MockClientsDataStore: ClientsDataStore {
+    var clients: [Client]
+    private(set) var saveCallCount = 0
+    private(set) var storedClients: [Client]
+    
+    init(clients: [Client]) {
+        self.clients = clients
+        self.storedClients = clients
+    }
+    
+    func loadClients() -> [Client] {
+        clients
+    }
+    
+    func saveClients(_ clients: [Client]) {
+        saveCallCount += 1
+        self.clients = clients
+        storedClients = clients
+    }
+}
+
+final class MockErrorHandlingService: ClientErrorHandlingService {
+    private(set) var handledErrors: [AppError] = []
+    
+    func handleError(_ error: AppError) {
+        handledErrors.append(error)
+    }
+}

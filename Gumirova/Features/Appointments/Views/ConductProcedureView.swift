@@ -24,7 +24,7 @@ struct ConductProcedureView: View {
                 proceduresSection
                 summarySection
             }
-            .navigationTitle("Провести процедуру")
+            .navigationTitle("Провести услугу")
             .navigationBarTitleDisplayMode(.inline)
             .toolbar {
                 ToolbarItem(placement: .navigationBarLeading) {
@@ -74,9 +74,9 @@ struct ConductProcedureView: View {
         }
     }
     
-    // MARK: - Секция процедур
+    // MARK: - Секция услуг
     private var proceduresSection: some View {
-        Section("Процедури") {
+        Section("Услуги") {
             ForEach(procedureResults.indices, id: \.self) { index in
                 ProcedureResultRow(
                     result: $procedureResults[index],
@@ -156,7 +156,7 @@ struct ConductProcedureView: View {
     
     private func conductProcedure() {
         guard canComplete else {
-            alertMessage = "Вкажіть фактичну кількість для всіх процедур"
+            alertMessage = "Вкажіть фактичну кількість для всіх услуг"
             showAlert = true
             return
         }
@@ -191,7 +191,7 @@ struct ConductProcedureView: View {
             stockItemId: result.stockItem.id,
             type: .consumption,
             quantity: amountToDeduct,
-            reason: "Проведення процедури: \(result.procedureName)",
+            reason: "Проведення услуги: \(result.procedureName)",
             clientId: findClientId(),
             visitId: UUID() // Можно связать с конкретным визитом
         )
@@ -215,15 +215,15 @@ struct ProcedureResult: Identifiable {
     let selectedPreparation: ZonePreparation? // 🔧 ИСПРАВЛЕНО: Добавляем препарат для доступа к цене
     var plannedAmount: Double
     var actualAmount: Double
-    // 🔥 УДАЛЕНО: pricingType - только фиксированная цена процедуры
+    // 🔥 УДАЛЕНО: pricingType - только фиксированная цена услуги
     
     var totalPrice: Double {
-        // 🔧 ИСПРАВЛЕНО: Используем только фиксированную цену процедуры
+        // 🔧 ИСПРАВЛЕНО: Используем только фиксированную цену услуги
         return selectedPreparation?.procedurePrice ?? 0
     }
     
     var profit: Double {
-        // 🔧 ИСПРАВЛЕНО: Прибыль = цена процедуры - себестоимость использованных единиц
+        // 🔧 ИСПРАВЛЕНО: Прибыль = цена услуги - себестоимость использованных единиц
         let procedurePrice = selectedPreparation?.procedurePrice ?? 0
         return procedurePrice - (actualAmount * stockItem.costPerUnit)
     }
@@ -240,7 +240,7 @@ struct ProcedureResultRow: View {
     
     var body: some View {
         VStack(alignment: .leading, spacing: 12) {
-            // Заголовок процедуры
+            // Заголовок услуги
             HStack {
                 VStack(alignment: .leading) {
                     Text(result.procedureName)

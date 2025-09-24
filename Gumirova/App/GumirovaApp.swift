@@ -1,8 +1,8 @@
 //
 //  GumirovaApp.swift
-//  Gumirova
+//  
 //
-//  Created by Ренат Гумиров on 24.06.2025.
+//  
 //
 
 import SwiftUI
@@ -84,7 +84,7 @@ struct GumirovaApp: App {
     }
 }
 
-// MARK: - Notification Delegate
+//  Notification Delegate
 class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     static let shared = NotificationDelegate()
     
@@ -159,7 +159,7 @@ class NotificationDelegate: NSObject, UNUserNotificationCenterDelegate {
     }
 }
 
-// MARK: - Notification Names
+//  Notification Names
 extension Notification.Name {
     static let openAppointments = Notification.Name("openAppointments")
     static let openStock = Notification.Name("openStock")
